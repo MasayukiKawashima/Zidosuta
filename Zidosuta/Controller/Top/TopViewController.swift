@@ -8,7 +8,6 @@
 import UIKit
 import PhotosUI
 import RealmSwift
-import GoogleMobileAds
 
 class TopViewController: UIViewController {
 
@@ -67,6 +66,9 @@ class TopViewController: UIViewController {
     return totalHeight - navigationHeight - statusHeight - tabHeight - weightTableViewCellHeight - memoTableViewCellHeight - adHeight
   }
   private var adTableViewCellHeight: CGFloat = 53.0
+
+  // 広告バナーの生成（テストやプレビューで差し替えられるようにプロパティで持つ）
+  var adBannerProvider: AdMobBannerProviding = AdMobService.shared
 
 
   // MARK: - Enums
@@ -263,28 +265,16 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
     case .adTableViewCell:
       let cell = tableView.dequeueReusableCell(withIdentifier: "AdTableViewCell", for: indexPath) as! AdTableViewCell
       cell.selectionStyle = UITableViewCell.SelectionStyle.none
-      // バナーIDの取得
-      if let bannerID = fetchAdUnitID(key: "TopScreenBannerID") {
-        cell.bannerView.adUnitID = bannerID
-        let width = view.frame.size.width
-
-        // NOTE: GADLargeAnchoredAdaptiveBannerAdSizeWithWidthへの移行は保留中。広告のサイズが変更される可能性があるため。
-        cell.bannerView.adSize = currentOrientationAnchoredAdaptiveBanner(width: width)
-        cell.bannerView.rootViewController = self
-        cell.bannerView.load(Request())
+      // 同じセルではバナーを作り直さない（プレースホルダーは隠さず、届いた広告が手前に重なる）
+      if !cell.hasBanner,
+         let banner = adBannerProvider.makeBannerView(for: .topScreenBanner,
+                                                      width: view.frame.size.width,
+                                                      rootViewController: self) {
+        cell.setBanner(banner)
       }
-
       return cell
     }
   }
-
-  private func fetchAdUnitID(key: String) -> String? {
-
-    guard let adUnitIDs = Bundle.main.object(forInfoDictionaryKey: "AdUnitIDs") as? [String: String] else {
-        return nil
-    }
-    return adUnitIDs[key]
-}
 
   // 各セルの高さの推定値を設定
   func tableView(_ tableView: UITableView, estimatedHeightForRowAt indexPath: IndexPath) -> CGFloat {
