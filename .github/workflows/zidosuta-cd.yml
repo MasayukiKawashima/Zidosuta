@@ -45,7 +45,7 @@ jobs:
           security list-keychains -d user -s "$MATCH_KEYCHAIN_NAME"
           security default-keychain -s "$MATCH_KEYCHAIN_NAME"
 
-
+      # Git 管理外の Secrets.xcconfig を GitHub Secrets から書き出す（Release ビルドで本番の ID を読むため）
       - name: Write Secrets.xcconfig
         env:
           SECRETS_XCCONFIG: ${{ secrets.SECRETS_XCCONFIG }}
@@ -60,6 +60,5 @@ jobs:
             grep -Eq "^${key} *= *ca-app-pub-" GitIgnoreFiles/xcconfigs/Secrets.xcconfig || { echo "::error::${key} がありません"; exit 1; }
           done
 
-        - name: Run CD release
+      - name: Run CD release
         run: bundle exec fastlane ios cd_release
-
