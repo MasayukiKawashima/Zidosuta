@@ -61,6 +61,10 @@
 		FA6674CB2F923D870032FB36 /* AppInfoString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674CA2F923D870032FB36 /* AppInfoString.swift */; };
 		FA6674D12F9BA1FC0032FB36 /* TopNavigationBarString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674D02F9BA1FC0032FB36 /* TopNavigationBarString.swift */; };
 		FA6674D72FA102080032FB36 /* GraphMarkerString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674D62FA102080032FB36 /* GraphMarkerString.swift */; };
+		FA66944A30CC313B00CEA095 /* AdMobSDKStarting.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA66944930CC313B00CEA095 /* AdMobSDKStarting.swift */; };
+		FA66944C30CC316800CEA095 /* AdPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA66944B30CC316800CEA095 /* AdPlacement.swift */; };
+		FA66944E30CC317700CEA095 /* AdMobBannerProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA66944D30CC317700CEA095 /* AdMobBannerProviding.swift */; };
+		FA66945030CC31D300CEA095 /* AdMobService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA66944F30CC31D300CEA095 /* AdMobService.swift */; };
 		FA68AF212A135F6F00B69D4A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA68AF202A135F6F00B69D4A /* AppDelegate.swift */; };
 		FA68AF232A135F6F00B69D4A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA68AF222A135F6F00B69D4A /* SceneDelegate.swift */; };
 		FA68AF2A2A135F7100B69D4A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA68AF292A135F7100B69D4A /* Assets.xcassets */; };
@@ -245,6 +249,10 @@
 		FA6674CA2F923D870032FB36 /* AppInfoString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoString.swift; sourceTree = "<group>"; };
 		FA6674D02F9BA1FC0032FB36 /* TopNavigationBarString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopNavigationBarString.swift; sourceTree = "<group>"; };
 		FA6674D62FA102080032FB36 /* GraphMarkerString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphMarkerString.swift; sourceTree = "<group>"; };
+		FA66944930CC313B00CEA095 /* AdMobSDKStarting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdMobSDKStarting.swift; sourceTree = "<group>"; };
+		FA66944B30CC316800CEA095 /* AdPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdPlacement.swift; sourceTree = "<group>"; };
+		FA66944D30CC317700CEA095 /* AdMobBannerProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdMobBannerProviding.swift; sourceTree = "<group>"; };
+		FA66944F30CC31D300CEA095 /* AdMobService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdMobService.swift; sourceTree = "<group>"; };
 		FA68AF1D2A135F6F00B69D4A /* Zidosuta.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Zidosuta.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA68AF202A135F6F00B69D4A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FA68AF222A135F6F00B69D4A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -623,6 +631,25 @@
 			path = Constant;
 			sourceTree = "<group>";
 		};
+		FA66944430CC2F7B00CEA095 /* PresentationSupport */ = {
+			isa = PBXGroup;
+			children = (
+				FA66944830CC312700CEA095 /* Ad */,
+			);
+			path = PresentationSupport;
+			sourceTree = "<group>";
+		};
+		FA66944830CC312700CEA095 /* Ad */ = {
+			isa = PBXGroup;
+			children = (
+				FA66944930CC313B00CEA095 /* AdMobSDKStarting.swift */,
+				FA66944B30CC316800CEA095 /* AdPlacement.swift */,
+				FA66944D30CC317700CEA095 /* AdMobBannerProviding.swift */,
+				FA66944F30CC31D300CEA095 /* AdMobService.swift */,
+			);
+			path = Ad;
+			sourceTree = "<group>";
+		};
 		FA68AF142A135F6F00B69D4A = {
 			isa = PBXGroup;
 			children = (
@@ -659,6 +686,7 @@
 				FA41A2FA2A1C88D5008DC83E /* View */,
 				FAC9EF172D0C0B5C00DE1E64 /* Controller */,
 				FA9F9CE22CF436B50013886A /* Utilitis */,
+				FA66944430CC2F7B00CEA095 /* PresentationSupport */,
 			);
 			path = Zidosuta;
 			sourceTree = "<group>";
@@ -1398,6 +1426,7 @@
 				FA9F9CE42CF449030013886A /* UIColor+AppThemeColor.swift in Sources */,
 				FA32F4C42A32BFCF0058FD32 /* NotificationTableViewCell.swift in Sources */,
 				FA1187A22A22F652004577F8 /* AdTableViewCell.swift in Sources */,
+				FA66945030CC31D300CEA095 /* AdMobService.swift in Sources */,
 				FA8700452F7A2CF90067EAD5 /* ValidationError.swift in Sources */,
 				FAD9B7D52FDEE49A00F49466 /* UpdatesDisplayViewController.swift in Sources */,
 				FAC9EF432D0C562E00DE1E64 /* DataDeletionExecutionView.swift in Sources */,
@@ -1414,6 +1443,7 @@
 				FAC9EF2F2D0C11E000DE1E64 /* TopDateManager.swift in Sources */,
 				FA42FA3A2A70B2DC00C60F9E /* DateRangeCalculator.swift in Sources */,
 				FAD88E752FE506E4006B6667 /* FetchUpdatesAlertString.swift in Sources */,
+				FA66944A30CC313B00CEA095 /* AdMobSDKStarting.swift in Sources */,
 				FA11122C2A5923F6007353EA /* IndexSetter.swift in Sources */,
 				FAFF6F592A21ACE40092A1A3 /* WeightTableViewCell.swift in Sources */,
 				FA2211172CFF5E1B005C622D /* NotificationTimeDisplayTableViewCell.swift in Sources */,
@@ -1464,6 +1494,7 @@
 				FA42FA522A81D8CC00C60F9E /* CustomMarkerView.swift in Sources */,
 				FAFF6F602A21C60F0092A1A3 /* MemoTableViewCell.swift in Sources */,
 				FA32F4B82A32BD130058FD32 /* SettingsView.swift in Sources */,
+				FA66944C30CC316800CEA095 /* AdPlacement.swift in Sources */,
 				FA22110B2CFF1525005C622D /* ShadowLayerView.swift in Sources */,
 				FADD2CE12FB60DC00084D5D0 /* TermsTextString.swift in Sources */,
 				FA9F9CED2CF5A8540013886A /* TransitionDirection.swift in Sources */,
@@ -1481,6 +1512,7 @@
 				FA9553692F912A2800A97A2D /* ToolBarString.swift in Sources */,
 				FA68AF232A135F6F00B69D4A /* SceneDelegate.swift in Sources */,
 				FA0572EF2FDFB4C100486AD7 /* URLSessionProtocol.swift in Sources */,
+				FA66944E30CC317700CEA095 /* AdMobBannerProviding.swift in Sources */,
 				FACA1A412D23CDBA00B2768D /* NotificationSettingViewControllerWrapper.swift in Sources */,
 				FAFF6F532A2055430092A1A3 /* TopView.swift in Sources */,
 				FAC9EF472D0C5A6F00DE1E64 /* DataDeletionExecutionViewController.swift in Sources */,
