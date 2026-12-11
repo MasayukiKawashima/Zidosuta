@@ -62,7 +62,7 @@ final class AdMobService: AdMobSDKStarting, AdMobBannerProviding {
 
   // MARK: - Methods
 
-  /// 表示場所に対応する広告ユニットIDを返す（旧 TopViewController.fetchAdUnitID）
+  /// 表示場所に対応する広告ユニットIDを返す
   func adUnitID(for placement: AdPlacement) -> String? {
 
     guard let adUnitID = adUnitIDs[placement.rawValue], !adUnitID.isEmpty else {
