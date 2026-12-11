@@ -1,3 +1,17 @@
-Git管理対象外/
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+
+# macOS
 .DS_Store
-UserInterfaceState.xcuserstate
+
+# Uncategorized
+GitIgnoreFiles/

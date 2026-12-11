@@ -894,18 +894,3 @@ extension TopViewController: UITextFieldDelegate {
     }
   }
 }
-
-
-// MARK: - GADBannerViewDelegate
-
-extension TopViewController: BannerViewDelegate {
-
-  // 広告のロードが成功して、表示準備が完了したときに呼ばれるデリゲートメソッド
-  func bannerViewDidReceiveAd(_ bannerView: BannerView) {
-
-    if let cell = topView.tableView.cellForRow(at: IndexPath(row: 3, section: 0)) as? AdTableViewCell {
-      cell.placeholderView.isHidden = true
-      cell.placeholderLogo.isHidden = true
-    }
-  }
-}
