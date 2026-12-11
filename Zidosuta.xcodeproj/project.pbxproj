@@ -301,6 +301,9 @@
 		FAAB5D282D394D59003EAD71 /* TopScreenUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopScreenUITests.swift; sourceTree = "<group>"; };
 		FAAB98562D1865410034F243 /* ContactTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactTableViewCell.swift; sourceTree = "<group>"; };
 		FAAB98572D1865410034F243 /* ContactTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ContactTableViewCell.xib; sourceTree = "<group>"; };
+		FAB0401030CBC3B500647E08 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		FAB0401130CBC3B500647E08 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		FAB0401230CBC3B500647E08 /* Secrets.sample.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.sample.xcconfig; sourceTree = "<group>"; };
 		FAB49E762D55E04100B9FDFB /* Zidosuta.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Zidosuta.entitlements; sourceTree = "<group>"; };
 		FABB32622F912EEF009ABD10 /* PlaceholderString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderString.swift; sourceTree = "<group>"; };
 		FABF36072A283CD0007D91DB /* GraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphView.swift; sourceTree = "<group>"; };
@@ -630,6 +633,7 @@
 				FA68AF1E2A135F6F00B69D4A /* Products */,
 				868533CA143429F6F9FD4225 /* Pods */,
 				93B1198B63959D7595269D26 /* Frameworks */,
+				FAB0401330CBC3B500647E08 /* xcconfigs */,
 			);
 			sourceTree = "<group>";
 		};
@@ -835,6 +839,16 @@
 				FAAB98572D1865410034F243 /* ContactTableViewCell.xib */,
 			);
 			path = Contact;
+			sourceTree = "<group>";
+		};
+		FAB0401330CBC3B500647E08 /* xcconfigs */ = {
+			isa = PBXGroup;
+			children = (
+				FAB0401030CBC3B500647E08 /* Debug.xcconfig */,
+				FAB0401130CBC3B500647E08 /* Release.xcconfig */,
+				FAB0401230CBC3B500647E08 /* Secrets.sample.xcconfig */,
+			);
+			path = xcconfigs;
 			sourceTree = "<group>";
 		};
 		FABF36042A283BCC007D91DB /* Graph */ = {
@@ -1582,7 +1596,6 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GADApplicationIdentifier = "ca-app-pub-3940256099942544~1458002511";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1606,7 +1619,6 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TOPSCREEN_BANNER_ID = "ca-app-pub-3940256099942544/2435281174";
 			};
 			name = Debug;
 		};
@@ -1647,7 +1659,6 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GADApplicationIdentifier = "ca-app-pub-7661829655812679~4204258913";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -1664,14 +1675,13 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TOPSCREEN_BANNER_ID = "ca-app-pub-7661829655812679/8275930515";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
 		FA68AF482A135F7200B69D4A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E2BE357559E7AD61C391E8CB /* Pods-Zidosuta.debug.xcconfig */;
+			baseConfigurationReference = FAB0401030CBC3B500647E08 /* Debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1713,7 +1723,7 @@
 		};
 		FA68AF492A135F7200B69D4A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6B8929D833C11B369780701C /* Pods-Zidosuta.release.xcconfig */;
+			baseConfigurationReference = FAB0401130CBC3B500647E08 /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
