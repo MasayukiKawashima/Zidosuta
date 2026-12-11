@@ -45,6 +45,21 @@ jobs:
           security list-keychains -d user -s "$MATCH_KEYCHAIN_NAME"
           security default-keychain -s "$MATCH_KEYCHAIN_NAME"
 
-      - name: Run CD release
+
+      - name: Write Secrets.xcconfig
+        env:
+          SECRETS_XCCONFIG: ${{ secrets.SECRETS_XCCONFIG }}
+        run: |
+          if [ -z "$SECRETS_XCCONFIG" ]; then
+            echo "::error::SECRETS_XCCONFIG が設定されていません"
+            exit 1
+          fi
+          mkdir -p GitIgnoreFiles/xcconfigs
+          printf '%s\n' "$SECRETS_XCCONFIG" > GitIgnoreFiles/xcconfigs/Secrets.xcconfig
+          for key in GADApplicationIdentifier TOPSCREEN_BANNER_ID; do
+            grep -Eq "^${key} *= *ca-app-pub-" GitIgnoreFiles/xcconfigs/Secrets.xcconfig || { echo "::error::${key} がありません"; exit 1; }
+          done
+
+        - name: Run CD release
         run: bundle exec fastlane ios cd_release
-        
+
