@@ -57,6 +57,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="bannerContainerView" destination="JWI-z0-wyS" id="vZs-yc-zL5"/>
                 <outlet property="placeholderLogo" destination="2aI-a3-h29" id="YT1-sE-iaJ"/>
                 <outlet property="placeholderView" destination="JU0-Zg-VpB" id="qHd-bL-Wnh"/>
             </connections>

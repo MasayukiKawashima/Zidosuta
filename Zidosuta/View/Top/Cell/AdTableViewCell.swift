@@ -17,11 +17,11 @@ class AdTableViewCell: UITableViewCell {
   @IBOutlet weak var placeholderLogo: UIImageView!
 
   private weak var addedBannerView: UIView?
-  
+
   /// バナーを設定済みか。同じセルでバナーを作り直さないために使う
   var hasBanner: Bool {
     addedBannerView != nil
-    }
+  }
 
 
   // MARK: - LifeCycle
