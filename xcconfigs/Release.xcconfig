@@ -1,0 +1,3 @@
+// Release 用。本番の ID は Git 管理外の Secrets.xcconfig から読む
+#include "../Pods/Target Support Files/Pods-Zidosuta/Pods-Zidosuta.release.xcconfig"
+#include? "../GitIgnoreFiles/xcconfigs/Secrets.xcconfig"
