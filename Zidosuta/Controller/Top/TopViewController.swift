@@ -53,29 +53,44 @@ class TopViewController: UIViewController {
     }
     return 0
   }
-  // 各セルの高さの定義
+
+  // コンテンツ部分の高さ。画面の高さからナビバー・ステータスバー・タブバーを引いた高さ
+  private var contentHeight: CGFloat {
+    return view.frame.height - navigationBarHeight - statusBarHeight - tabBarHeight
+  }
+  // 各セルの高さ
   private var weightTableViewCellHeight: CGFloat = 70.0
   private var memoTableViewCellHeight: CGFloat = 47.0
   private var photoTableViewCellHeight: CGFloat {
-    let totalHeight = view.frame.height
-    let navigationHeight = navigationBarHeight
-    let statusHeight = statusBarHeight
-    let tabHeight = tabBarHeight
-    let adHeight = adTableViewCellHeight
-
-    return totalHeight - navigationHeight - statusHeight - tabHeight - weightTableViewCellHeight - memoTableViewCellHeight - adHeight
-  }
+     // 広告ありのときは、広告セルの分だけ写真セルを縮める
+     let adHeight = shouldShowAd ? adTableViewCellHeight : 0
+     // 広告なしのときは、写真セルの下に余白を空ける
+     let bottomSpace = shouldShowAd ? 0 : photoBottomSpaceWithoutAd
+     return contentHeight - weightTableViewCellHeight - memoTableViewCellHeight - adHeight - bottomSpace
+   }
   private var adTableViewCellHeight: CGFloat = 53.0
 
-  // 広告バナーの生成（テストやプレビューで差し替えられるようにプロパティで持つ）
+  // 広告なしのときに写真セルの下に空ける余白
+  private var photoBottomSpaceWithoutAd: CGFloat = 5
+  // 行構成
+  // numberOfRowsInSection・cellForRowAt・heightForRowAt・estimatedHeightForRowAt はすべてこれを見る
+  private var tableViewRows: [TopPageCell] {
+    if shouldShowAd {
+      return [.weightTableViewCell, .memoTableViewCell, .photoTableViewCell, .adTableViewCell]
+    }
+    return [.weightTableViewCell, .memoTableViewCell, .photoTableViewCell]
+  }
+
   var adBannerProvider: AdMobBannerProviding = AdMobService.shared
+  // 広告を表示するかどうか
+  private var shouldShowAd = true
 
 
   // MARK: - Enums
 
   // セル周り設定用の列挙体
-  enum TopPageCell: Int {
-    case weightTableViewCell = 0
+  enum TopPageCell {
+    case weightTableViewCell
     case memoTableViewCell
     case photoTableViewCell
     case adTableViewCell
@@ -109,16 +124,6 @@ class TopViewController: UIViewController {
     topView.tableView.separatorStyle = .none
 
     setupRealmObserver()
-
-    // ZidosutaUpdatesAPIの仮運用
-
-//    let client = APIClient()
-//    let request = ZidosutaUpdatesRequest()
-//
-//    Task {
-//      let result = try await client.request(request)
-//      print(result)
-//    }
   }
 
   // Realm内のDateDataの全データ削除後のTableViewのリロードを行うためのDateDataを監視のセットアップを行うメソッド
@@ -180,7 +185,7 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
   // TableViewのセクション内のセルの数
   func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 
-    return 4
+    return tableViewRows.count
   }
 
   func numberOfSections(in tableView: UITableView) -> Int {
@@ -191,9 +196,7 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
   // 各セルを内容を設定し表示
   func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 
-    let cell = TopPageCell(rawValue: indexPath.row)
-
-    switch (cell)! {
+    switch tableViewRows[indexPath.row] {
     case .weightTableViewCell:
       let cell = tableView.dequeueReusableCell(withIdentifier: "WeightTableViewCell", for: indexPath) as! WeightTableViewCell
       // セルの選択時のハイライトを非表示にする
@@ -279,29 +282,20 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
   // 各セルの高さの推定値を設定
   func tableView(_ tableView: UITableView, estimatedHeightForRowAt indexPath: IndexPath) -> CGFloat {
 
-    let cell = TopPageCell(rawValue: indexPath.row)
-
-    switch (cell)! {
-    case .weightTableViewCell:
-      return weightTableViewCellHeight
-
-    case .memoTableViewCell:
-      return memoTableViewCellHeight
-
-    case .photoTableViewCell:
-      return photoTableViewCellHeight
-
-    case .adTableViewCell:
-      return adTableViewCellHeight
-    }
+    return cellHeight(of: tableViewRows[indexPath.row])
   }
 
   // セルの高さの設定
   func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
 
-    let cell = TopPageCell(rawValue: indexPath.row)
+    return cellHeight(of: tableViewRows[indexPath.row])
+  }
 
-    switch (cell)! {
+  // セルの種類に応じた高さ
+  // 広告なしのときは、写真セルを広告セルの高さ分だけ伸ばす
+  private func cellHeight(of cell: TopPageCell) -> CGFloat {
+
+    switch cell {
     case .weightTableViewCell:
       return weightTableViewCellHeight
 
@@ -315,7 +309,17 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
       return adTableViewCellHeight
     }
   }
+
+  // 表示中の写真セルを返す
+  // 写真セルの位置は行構成（tableViewRows）から求める
+  private func visiblePhotoTableViewCell() -> PhotoTableViewCell? {
+
+    guard let row = tableViewRows.firstIndex(of: .photoTableViewCell) else { return nil }
+    let indexPath = IndexPath(row: row, section: 0)
+    return topView.tableView.cellForRow(at: indexPath) as? PhotoTableViewCell
+  }
 }
+
 
 // MARK: - WeightTableViewCellDelegate, MemoTableViewCellDelegate
 
@@ -500,10 +504,10 @@ extension TopViewController: PhotoTableViewCellDelegate, UIImagePickerController
 
       handlePhotoStorageAndRealm(results: results, pickedImage: pickedImage, imageInfo: imageInfo)
       // 取得した写真の表示処理
-      // 現在表示されているPhotoTAbleViewCellのインスタンス取得
-      let photoTableViewCell = topView.tableView.visibleCells[2] as! PhotoTableViewCell
-      // 取得したインスタンスのimageに選択した写真を格納
-      photoTableViewCell.photoImageView.image = pickedImage
+      // 現在表示されている写真セルに選択した写真を表示する
+      if let photoTableViewCell = visiblePhotoTableViewCell() {
+        photoTableViewCell.photoImageView.image = pickedImage
+      }
     }
     // UIImagePickerControllerを閉じる
     picker.dismiss(animated: true, completion: nil)
@@ -528,7 +532,7 @@ extension TopViewController: PhotoTableViewCellDelegate, UIImagePickerController
           self.handlePhotoStorageAndRealm(results: results, pickedImage: pickedImage, imageInfo: imageInfo)
 
           // UI更新
-          if let photoTableViewCell = self.topView.tableView.visibleCells[2] as? PhotoTableViewCell {
+          if let photoTableViewCell = self.visiblePhotoTableViewCell() {
             photoTableViewCell.photoImageView.image = pickedImage
           }
           // 画像セット後にピッカーを閉じる
