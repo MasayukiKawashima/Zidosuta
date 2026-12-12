@@ -62,11 +62,16 @@ class TopViewController: UIViewController {
   private var weightTableViewCellHeight: CGFloat = 70.0
   private var memoTableViewCellHeight: CGFloat = 47.0
   private var photoTableViewCellHeight: CGFloat {
-    let adHeight = shouldShowAd ? adTableViewCellHeight : 0
-    return contentHeight - weightTableViewCellHeight - memoTableViewCellHeight - adHeight
-  }
+     // 広告ありのときは、広告セルの分だけ写真セルを縮める
+     let adHeight = shouldShowAd ? adTableViewCellHeight : 0
+     // 広告なしのときは、写真セルの下に余白を空ける
+     let bottomSpace = shouldShowAd ? 0 : photoBottomSpaceWithoutAd
+     return contentHeight - weightTableViewCellHeight - memoTableViewCellHeight - adHeight - bottomSpace
+   }
   private var adTableViewCellHeight: CGFloat = 53.0
 
+  // 広告なしのときに写真セルの下に空ける余白
+  private var photoBottomSpaceWithoutAd: CGFloat = 5
   // 行構成
   // numberOfRowsInSection・cellForRowAt・heightForRowAt・estimatedHeightForRowAt はすべてこれを見る
   private var tableViewRows: [TopPageCell] {
@@ -78,7 +83,7 @@ class TopViewController: UIViewController {
 
   var adBannerProvider: AdMobBannerProviding = AdMobService.shared
   // 広告を表示するかどうか
-  private var shouldShowAd = false
+  private var shouldShowAd = true
 
 
   // MARK: - Enums
