@@ -29,7 +29,7 @@ struct StoreKitClient: StoreKitClientProtocol {
   /// - アプリ内の purchase() で成立した購入は Transaction.updates に流れないので、ここには届かない。
   /// - 受け取る側（AdRemovalManager）が読むのをやめると、onTermination で Task も止まる。
   func entitlementUpdates(for productID: String) -> AsyncStream<Bool> {
-    // build クロージャ：ストリームを作るときに1回だけ実行される。
+    // build クロージャ({ continuation in ~~ })の部分：ストリームを作るときに1回だけ実行される。
     // ここでは値を送る Task を起動し、後始末を設定するだけで、値の加工はしない
     AsyncStream { continuation in
       // 値を送る側の Task。ストリームとは別に独立して動き、
@@ -91,6 +91,7 @@ struct StoreKitClient: StoreKitClientProtocol {
     }
   }
 
+  // 端末内の購入記録を手動で同期（AppStoreのサーバーの記録と同期）
   func sync() async throws {
     try await AppStore.sync()
   }

@@ -60,6 +60,10 @@
 		FA61F0612FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA61F0602FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift */; };
 		FA622D5030D00BA400B8CD26 /* StoreKitClientProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D4F30D00BA400B8CD26 /* StoreKitClientProtocol.swift */; };
 		FA622D5230D00C3100B8CD26 /* StoreKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5130D00C3100B8CD26 /* StoreKitClient.swift */; };
+		FA622D5430D03E5300B8CD26 /* AdRemovalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5330D03E5300B8CD26 /* AdRemovalState.swift */; };
+		FA622D5630D03E9900B8CD26 /* AdRemovalStateProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5530D03E9900B8CD26 /* AdRemovalStateProviding.swift */; };
+		FA622D5830D03EC400B8CD26 /* AdRemovalPurchasing.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5730D03EC400B8CD26 /* AdRemovalPurchasing.swift */; };
+		FA622D5A30D03EF700B8CD26 /* AdRemovalManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5930D03EF700B8CD26 /* AdRemovalManager.swift */; };
 		FA6674CB2F923D870032FB36 /* AppInfoString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674CA2F923D870032FB36 /* AppInfoString.swift */; };
 		FA6674D12F9BA1FC0032FB36 /* TopNavigationBarString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674D02F9BA1FC0032FB36 /* TopNavigationBarString.swift */; };
 		FA6674D72FA102080032FB36 /* GraphMarkerString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674D62FA102080032FB36 /* GraphMarkerString.swift */; };
@@ -251,6 +255,10 @@
 		FA61F0602FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIBarButtonItem+LiquidGlassSupporting.swift"; sourceTree = "<group>"; };
 		FA622D4F30D00BA400B8CD26 /* StoreKitClientProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitClientProtocol.swift; sourceTree = "<group>"; };
 		FA622D5130D00C3100B8CD26 /* StoreKitClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitClient.swift; sourceTree = "<group>"; };
+		FA622D5330D03E5300B8CD26 /* AdRemovalState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalState.swift; sourceTree = "<group>"; };
+		FA622D5530D03E9900B8CD26 /* AdRemovalStateProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalStateProviding.swift; sourceTree = "<group>"; };
+		FA622D5730D03EC400B8CD26 /* AdRemovalPurchasing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalPurchasing.swift; sourceTree = "<group>"; };
+		FA622D5930D03EF700B8CD26 /* AdRemovalManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalManager.swift; sourceTree = "<group>"; };
 		FA6674CA2F923D870032FB36 /* AppInfoString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoString.swift; sourceTree = "<group>"; };
 		FA6674D02F9BA1FC0032FB36 /* TopNavigationBarString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopNavigationBarString.swift; sourceTree = "<group>"; };
 		FA6674D62FA102080032FB36 /* GraphMarkerString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphMarkerString.swift; sourceTree = "<group>"; };
@@ -620,6 +628,10 @@
 			children = (
 				FA622D4F30D00BA400B8CD26 /* StoreKitClientProtocol.swift */,
 				FA622D5130D00C3100B8CD26 /* StoreKitClient.swift */,
+				FA622D5330D03E5300B8CD26 /* AdRemovalState.swift */,
+				FA622D5530D03E9900B8CD26 /* AdRemovalStateProviding.swift */,
+				FA622D5730D03EC400B8CD26 /* AdRemovalPurchasing.swift */,
+				FA622D5930D03EF700B8CD26 /* AdRemovalManager.swift */,
 			);
 			path = AdRemoval;
 			sourceTree = "<group>";
@@ -1461,6 +1473,7 @@
 				FA2211112CFF5AF4005C622D /* NotificationSettingView.swift in Sources */,
 				FA9E8C442D14649300A05E55 /* TermsDisplayViewController.swift in Sources */,
 				FACA1A522D2A4E2600B2768D /* TermsDisplayViewControllerWrapper.swift in Sources */,
+				FA622D5630D03E9900B8CD26 /* AdRemovalStateProviding.swift in Sources */,
 				FA97A9752D014EF800BC85A8 /* NotificationRegisterTableViewCell.swift in Sources */,
 				FAC9EF2D2D0C11C200DE1E64 /* LocalNotificationManager.swift in Sources */,
 				FAC0A8A82D06D3010074D818 /* Date+ConvertDateToNotificationTimeString.swift in Sources */,
@@ -1477,10 +1490,12 @@
 				FA2211172CFF5E1B005C622D /* NotificationTimeDisplayTableViewCell.swift in Sources */,
 				FA42FA482A7F2F6500C60F9E /* MonthAdjuster.swift in Sources */,
 				FA0573022FDFFBD600486AD7 /* ZidosutaUpdate.swift in Sources */,
+				FA622D5A30D03EF700B8CD26 /* AdRemovalManager.swift in Sources */,
 				FAD88E722FE4EFF0006B6667 /* UpdatesCache.swift in Sources */,
 				FA0573082FDFFE8400486AD7 /* EmptyBody.swift in Sources */,
 				FAC9EF182D0C0B5C00DE1E64 /* TopViewController.swift in Sources */,
 				FAC9EF192D0C0B5C00DE1E64 /* GraphViewController.swift in Sources */,
+				FA622D5430D03E5300B8CD26 /* AdRemovalState.swift in Sources */,
 				FA80692C2EE6F84F0013CBB3 /* DateSelectionViewController.swift in Sources */,
 				FAC9EF1A2D0C0B5C00DE1E64 /* GraphNavigationController.swift in Sources */,
 				FAC9EF3A2D0C4EC700DE1E64 /* DeleteAllDataTableViewCell.swift in Sources */,
@@ -1542,6 +1557,7 @@
 				FA68AF232A135F6F00B69D4A /* SceneDelegate.swift in Sources */,
 				FA0572EF2FDFB4C100486AD7 /* URLSessionProtocol.swift in Sources */,
 				FA66944E30CC317700CEA095 /* AdMobBannerProviding.swift in Sources */,
+				FA622D5830D03EC400B8CD26 /* AdRemovalPurchasing.swift in Sources */,
 				FA622D5230D00C3100B8CD26 /* StoreKitClient.swift in Sources */,
 				FACA1A412D23CDBA00B2768D /* NotificationSettingViewControllerWrapper.swift in Sources */,
 				FAFF6F532A2055430092A1A3 /* TopView.swift in Sources */,
