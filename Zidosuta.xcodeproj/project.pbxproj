@@ -308,7 +308,7 @@
 		FAA9E73E2FA6285400CBED1E /* DataDeletionExecutionString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataDeletionExecutionString.swift; sourceTree = "<group>"; };
 		FAA9E7402FA6291E00CBED1E /* DeletionAlertString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletionAlertString.swift; sourceTree = "<group>"; };
 		FAAA53D230CEFC170045FE82 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		FAAA53D530CEFE5A0045FE82 /* Zidosuta.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = Zidosuta.storekit; path = GitIgnoreFiles/StoreKitConfiguration/Zidosuta.storekit; sourceTree = "<group>"; };
+		FAAA53D530CEFE5A0045FE82 /* Zidosuta.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = Zidosuta.storekit; path = ../GitIgnoreFiles/StoreKitConfiguration/Zidosuta.storekit; sourceTree = "<group>"; };
 		FAAB5D282D394D59003EAD71 /* TopScreenUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopScreenUITests.swift; sourceTree = "<group>"; };
 		FAAB98562D1865410034F243 /* ContactTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactTableViewCell.swift; sourceTree = "<group>"; };
 		FAAB98572D1865410034F243 /* ContactTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ContactTableViewCell.xib; sourceTree = "<group>"; };
@@ -658,7 +658,7 @@
 		FA68AF142A135F6F00B69D4A = {
 			isa = PBXGroup;
 			children = (
-				FAAA53D530CEFE5A0045FE82 /* Zidosuta.storekit */,
+				FAAA53D730CFC0F80045FE82 /* StoreKit Configuration */,
 				FAECB4E12F0A3C59004A4223 /* TestPlans */,
 				FA68AF1F2A135F6F00B69D4A /* Zidosuta */,
 				FA68AF362A135F7200B69D4A /* ZidosutaTests */,
@@ -864,6 +864,14 @@
 				FAD88E742FE506E4006B6667 /* FetchUpdatesAlertString.swift */,
 			);
 			path = Constant;
+			sourceTree = "<group>";
+		};
+		FAAA53D730CFC0F80045FE82 /* StoreKit Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				FAAA53D530CEFE5A0045FE82 /* Zidosuta.storekit */,
+			);
+			path = "StoreKit Configuration";
 			sourceTree = "<group>";
 		};
 		FAAB98552D1864F70034F243 /* Contact */ = {
