@@ -113,6 +113,7 @@
 		FAA9E73A2FA5566300CBED1E /* NotificationAlertString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA9E7392FA5566300CBED1E /* NotificationAlertString.swift */; };
 		FAA9E73F2FA6285400CBED1E /* DataDeletionExecutionString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA9E73E2FA6285400CBED1E /* DataDeletionExecutionString.swift */; };
 		FAA9E7412FA6291E00CBED1E /* DeletionAlertString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA9E7402FA6291E00CBED1E /* DeletionAlertString.swift */; };
+		FAAA53D330CEFC170045FE82 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FAAA53D230CEFC170045FE82 /* StoreKit.framework */; };
 		FAAB5D292D394D59003EAD71 /* TopScreenUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAB5D282D394D59003EAD71 /* TopScreenUITests.swift */; };
 		FAAB98582D1865410034F243 /* ContactTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAB98562D1865410034F243 /* ContactTableViewCell.swift */; };
 		FAAB98592D1865410034F243 /* ContactTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAAB98572D1865410034F243 /* ContactTableViewCell.xib */; };
@@ -306,6 +307,8 @@
 		FAA9E7392FA5566300CBED1E /* NotificationAlertString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationAlertString.swift; sourceTree = "<group>"; };
 		FAA9E73E2FA6285400CBED1E /* DataDeletionExecutionString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataDeletionExecutionString.swift; sourceTree = "<group>"; };
 		FAA9E7402FA6291E00CBED1E /* DeletionAlertString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletionAlertString.swift; sourceTree = "<group>"; };
+		FAAA53D230CEFC170045FE82 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		FAAA53D530CEFE5A0045FE82 /* Zidosuta.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = Zidosuta.storekit; path = ../GitIgnoreFiles/StoreKitConfiguration/Zidosuta.storekit; sourceTree = "<group>"; };
 		FAAB5D282D394D59003EAD71 /* TopScreenUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopScreenUITests.swift; sourceTree = "<group>"; };
 		FAAB98562D1865410034F243 /* ContactTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactTableViewCell.swift; sourceTree = "<group>"; };
 		FAAB98572D1865410034F243 /* ContactTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ContactTableViewCell.xib; sourceTree = "<group>"; };
@@ -384,6 +387,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				21088586F2697E9A55EFF369 /* Pods_Zidosuta.framework in Frameworks */,
+				FAAA53D330CEFC170045FE82 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,6 +426,7 @@
 		93B1198B63959D7595269D26 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				FAAA53D230CEFC170045FE82 /* StoreKit.framework */,
 				8868CA2076A3B8B3401FC43F /* Pods_Zidosuta.framework */,
 				43D3DF69FB04EBA91E41EB2B /* Pods_Zidosuta_ZidosutaUITests.framework */,
 				DD7AA16EA544E3873DEB6A28 /* Pods_ZidosutaTests.framework */,
@@ -653,6 +658,7 @@
 		FA68AF142A135F6F00B69D4A = {
 			isa = PBXGroup;
 			children = (
+				FAAA53D730CFC0F80045FE82 /* StoreKit Configuration */,
 				FAECB4E12F0A3C59004A4223 /* TestPlans */,
 				FA68AF1F2A135F6F00B69D4A /* Zidosuta */,
 				FA68AF362A135F7200B69D4A /* ZidosutaTests */,
@@ -858,6 +864,14 @@
 				FAD88E742FE506E4006B6667 /* FetchUpdatesAlertString.swift */,
 			);
 			path = Constant;
+			sourceTree = "<group>";
+		};
+		FAAA53D730CFC0F80045FE82 /* StoreKit Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				FAAA53D530CEFE5A0045FE82 /* Zidosuta.storekit */,
+			);
+			path = "StoreKit Configuration";
 			sourceTree = "<group>";
 		};
 		FAAB98552D1864F70034F243 /* Contact */ = {
