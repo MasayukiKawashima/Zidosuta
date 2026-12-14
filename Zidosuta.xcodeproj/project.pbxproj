@@ -64,6 +64,7 @@
 		FA622D5630D03E9900B8CD26 /* AdRemovalStateProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5530D03E9900B8CD26 /* AdRemovalStateProviding.swift */; };
 		FA622D5830D03EC400B8CD26 /* AdRemovalPurchasing.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5730D03EC400B8CD26 /* AdRemovalPurchasing.swift */; };
 		FA622D5A30D03EF700B8CD26 /* AdRemovalManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5930D03EF700B8CD26 /* AdRemovalManager.swift */; };
+		FA622D5C30D079F500B8CD26 /* AdDisplayPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA622D5B30D079F500B8CD26 /* AdDisplayPolicy.swift */; };
 		FA6674CB2F923D870032FB36 /* AppInfoString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674CA2F923D870032FB36 /* AppInfoString.swift */; };
 		FA6674D12F9BA1FC0032FB36 /* TopNavigationBarString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674D02F9BA1FC0032FB36 /* TopNavigationBarString.swift */; };
 		FA6674D72FA102080032FB36 /* GraphMarkerString.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6674D62FA102080032FB36 /* GraphMarkerString.swift */; };
@@ -259,6 +260,7 @@
 		FA622D5530D03E9900B8CD26 /* AdRemovalStateProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalStateProviding.swift; sourceTree = "<group>"; };
 		FA622D5730D03EC400B8CD26 /* AdRemovalPurchasing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalPurchasing.swift; sourceTree = "<group>"; };
 		FA622D5930D03EF700B8CD26 /* AdRemovalManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalManager.swift; sourceTree = "<group>"; };
+		FA622D5B30D079F500B8CD26 /* AdDisplayPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdDisplayPolicy.swift; sourceTree = "<group>"; };
 		FA6674CA2F923D870032FB36 /* AppInfoString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoString.swift; sourceTree = "<group>"; };
 		FA6674D02F9BA1FC0032FB36 /* TopNavigationBarString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopNavigationBarString.swift; sourceTree = "<group>"; };
 		FA6674D62FA102080032FB36 /* GraphMarkerString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphMarkerString.swift; sourceTree = "<group>"; };
@@ -632,6 +634,7 @@
 				FA622D5530D03E9900B8CD26 /* AdRemovalStateProviding.swift */,
 				FA622D5730D03EC400B8CD26 /* AdRemovalPurchasing.swift */,
 				FA622D5930D03EF700B8CD26 /* AdRemovalManager.swift */,
+				FA622D5B30D079F500B8CD26 /* AdDisplayPolicy.swift */,
 			);
 			path = AdRemoval;
 			sourceTree = "<group>";
@@ -1511,6 +1514,7 @@
 				FAA9E73A2FA5566300CBED1E /* NotificationAlertString.swift in Sources */,
 				FAC9EF212D0C0B5C00DE1E64 /* GraphPageViewController.swift in Sources */,
 				FAC9EF292D0C11A000DE1E64 /* Notification.swift in Sources */,
+				FA622D5C30D079F500B8CD26 /* AdDisplayPolicy.swift in Sources */,
 				FA0572F72FDFC4A200486AD7 /* ZidosutaUpdatesAPIConstants.swift in Sources */,
 				FA18E3892FA889520049B612 /* TopActionSheet.swift in Sources */,
 				FA622D5030D00BA400B8CD26 /* StoreKitClientProtocol.swift in Sources */,
