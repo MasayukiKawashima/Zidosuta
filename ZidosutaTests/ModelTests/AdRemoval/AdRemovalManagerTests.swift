@@ -179,7 +179,7 @@ class AdRemovalManagerTests: XCTestCase {
     // タイムアウト時点の検証
     // 判定が出る前にタイムアウトしたため、stateは.unknownのはず
     XCTAssertEqual(sut.state, .unknown)
-    //.unknownなので当然AdMobの初期化も行われていないはず
+    // .unknownなので当然AdMobの初期化も行われていないはず
     XCTAssertEqual(adSDK.startCallCount, 0)
 
 

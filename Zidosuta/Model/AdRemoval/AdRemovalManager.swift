@@ -12,7 +12,7 @@ import Foundation
 @MainActor
 final class AdRemovalManager: AdRemovalPurchasing {
 
-  
+
   // MARK: - Properties
 
   static let shared = AdRemovalManager(

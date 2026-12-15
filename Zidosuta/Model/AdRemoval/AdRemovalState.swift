@@ -12,6 +12,6 @@ enum AdRemovalState: Equatable, Sendable {
   case unknown
   // 購入済み
   case purchased
-  ///未購入（返金済みを含む）
+  /// 未購入（返金済みを含む）
   case notPurchased
 }

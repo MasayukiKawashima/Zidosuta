@@ -13,7 +13,7 @@ import Foundation
 /// isEntitled はメインアクター以外からも呼ばれるので、状態はロックで守る
 final class MockStoreKitClient: StoreKitClientProtocol, @unchecked Sendable {
 
-  
+
   // MARK: - Properties
 
   private let lock = NSLock()
