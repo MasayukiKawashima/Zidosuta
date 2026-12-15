@@ -67,8 +67,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   }
 
   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    // AdMobの初期化
-    AdMobService.shared.startIfNeeded()
+
+    // 広告非表示の購入状態の追跡を始める（AdMobは未購入と判明したときにAdRemovalManagerが初期化する）
+    AdRemovalManager.shared.startTrackingPurchaseState()
 
     let config = Realm.Configuration(
       schemaVersion: 1,
