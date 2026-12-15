@@ -14,18 +14,37 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   // MARK: - Properties
 
   var window: UIWindow?
+  /// 起動時に購入状態の判定を待つ上限（秒）。仮の値で、ステップ8の実測で決める
+  private static let purchaseStateDeterminationTimeout: TimeInterval = 0.8
 
 
   // MARK: - LifeCycle
 
   func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
 
-    routeToAppropriateScreen(scene)
+    guard let windowScene = (scene as? UIWindowScene) else { return }
+    let window = UIWindow(windowScene: windowScene)
+    self.window = window
 
-    if connectionOptions.notificationResponse != nil {
+    // 判定を待つ間は、起動画面と同じ見た目の画面を仮のルートにする
+    window.rootViewController = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController()
+    window.makeKeyAndVisible()
 
-      DispatchQueue.main.async {
-        LocalNotificationManager.shared.navigateToTopScreen()
+    // 通知から起動したかどうかを確認
+    let isLaunchedFromNotification = connectionOptions.notificationResponse != nil
+
+    Task {
+      // 購入状態の判定が出るか、時間切れになるまで待つ
+      await AdRemovalManager.shared.waitForInitialDetermination(timeout: Self.purchaseStateDeterminationTimeout)
+
+      // 本来の画面に差し替える
+      window.rootViewController = makeRootViewController()
+
+      // Top画面への遷移はルートがTabBarControllerである必要があるので、差し替えた後に行う
+      if isLaunchedFromNotification {
+        DispatchQueue.main.async {
+          LocalNotificationManager.shared.navigateToTopScreen()
+        }
       }
     }
   }
@@ -62,28 +81,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   // MARK: - Methods
 
   // 初回起動かどうかで最初に表示する画面を分岐させるメソッド
-  private func routeToAppropriateScreen(_ scene: UIScene) {
-
-    guard let windowScene = (scene as? UIWindowScene) else { return }
-    let window = UIWindow(windowScene: windowScene)
-    self.window = window
+  private func makeRootViewController() -> UIViewController {
 
     // UserDefaultsで初回起動判定
     let isFirstLaunch = !UserDefaults.standard.bool(forKey: "didCompleteFirstLaunch")
 
     if isFirstLaunch {
       // 初回起動時：オンボード画面を表示
-      let onboardingView = OnboardingView() // SwiftUIのView
-      let onboardingViewController = UIHostingController(rootView: onboardingView)
-      window.rootViewController = onboardingViewController
-
-    } else {
-      // 2回目以降：メインコンテンツを表示
-      let mainStoryboard = UIStoryboard(name: "Tab", bundle: nil)
-      if let tabBarController = mainStoryboard.instantiateViewController(withIdentifier: "TabBarController") as? UITabBarController {
-        window.rootViewController = tabBarController
-      }
+      return UIHostingController(rootView: OnboardingView())
     }
-    window.makeKeyAndVisible()
+    // 2回目以降：メインコンテンツを表示
+    return UIStoryboard(name: "Tab", bundle: nil).instantiateViewController(withIdentifier: "TabBarController")
   }
 }
