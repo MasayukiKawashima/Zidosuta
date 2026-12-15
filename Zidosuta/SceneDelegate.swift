@@ -37,8 +37,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
       // 購入状態の判定が出るか、時間切れになるまで待つ
       await AdRemovalManager.shared.waitForInitialDetermination(timeout: Self.purchaseStateDeterminationTimeout)
 
-      // 本来の画面に差し替える
-      window.rootViewController = makeRootViewController()
+      // 本来の画面に差し替える。切り替わりが唐突に見えないようにフェードでつなぐ
+      let rootViewController = makeRootViewController()
+      UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve) {
+        // 差し替えに伴うレイアウトの変化まで動いて見えないよう、フェード以外のアニメーションは止める
+        UIView.performWithoutAnimation {
+          window.rootViewController = rootViewController
+        }
+      }
 
       // Top画面への遷移はルートがTabBarControllerである必要があるので、差し替えた後に行う
       if isLaunchedFromNotification {

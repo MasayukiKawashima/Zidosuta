@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if DEBUG
+import os
+#endif
 
 /// 広告非表示の購入状態を一元管理するクラス。
 /// 起動時の判定とタイムアウト待ち、購入・復元、未購入と判明したときの AdMob SDK の初期化を行う。
@@ -45,6 +48,10 @@ final class AdRemovalManager: AdRemovalPurchasing {
   /// 待機しているwaitForInitialDetermination の 実行状態を保持するためのプロパティ
   private var waiters: [CheckedContinuation<Void, Never>] = []
 
+#if DEBUG
+  /// 起動時の判定にかかった時間の実測用（ステップ8）
+  private static let logger = Logger(subsystem: "dev.Kawashima.Zidosuta", category: "AdRemoval")
+#endif
 
   // MARK: - Init
 
@@ -170,9 +177,15 @@ final class AdRemovalManager: AdRemovalPurchasing {
   /// 問い合わせが詰まっている間に、購入・返金・承認待ちの成立で状態が決まっていたら、
   /// そちらのほうが新しいので、古い問い合わせの結果で上書きしない
   private func determineInitialEntitlement() async {
+    #if DEBUG
+    let startedAt = ProcessInfo.processInfo.systemUptime
+    #endif
     let entitled = await storeKitClient.isEntitled(to: productID)
-    // stateが.unknownじゃないということは、storeKitClient.isEntitled以外の処理で購入状態がすでに確定しているということ
-    // その場合で問い合わせが返ってきてもその情報は古いものなので、なにもせずReturnする
+    #if DEBUG
+    let elapsed = ProcessInfo.processInfo.systemUptime - startedAt
+    Self.logger.notice("起動時の判定: \(elapsed, format: .fixed(precision: 3))秒 購入済みかどうか: \(entitled)")
+    #endif
+    // （既存のコメントはそのまま）
     guard state == .unknown else { return }
     state = entitled ? .purchased : .notPurchased
   }
