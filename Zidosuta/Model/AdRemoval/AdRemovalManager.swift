@@ -24,12 +24,13 @@ final class AdRemovalManager: AdRemovalPurchasing {
   /// 現在の購入状態
   private(set) var state: AdRemovalState = .unknown {
     didSet {
+      // 新しい値が古い値と違っていた場合のみ処理を行う
       guard oldValue != state else { return }
-      // 購入者の端末では広告SDKを動かさない。
-      // 広告を表示するかの判断（AdDisplayPolicy）とは別の問いなので、ここでは state を直接見る
+      // 未購入者の場合のみAdMobを初期化する
       if state == .notPurchased {
         adSDK.startIfNeeded()
       }
+      // waitForInitialDetermination内の処理が待機されていた場合は再開させる
       resumeWaiters()
     }
   }
@@ -41,7 +42,7 @@ final class AdRemovalManager: AdRemovalPurchasing {
   private let sleep: @Sendable (TimeInterval) async -> Void
   /// Transaction.updates の監視（アプリの寿命の間ずっと続ける）
   private var updatesTask: Task<Void, Never>?
-  /// waitForInitialDetermination で待っている呼び出し
+  /// 待機しているwaitForInitialDetermination の 実行状態を保持するためのプロパティ
   private var waiters: [CheckedContinuation<Void, Never>] = []
 
 
@@ -80,18 +81,27 @@ final class AdRemovalManager: AdRemovalPurchasing {
     }
   }
 
-  /// 判定が出るか、timeout 秒が経つか、早いほうで戻る（SceneDelegate が呼ぶ）。
-  /// タイムアウトは最初の画面を待たせる上限であり、問い合わせの打ち切りではない
+
+  // MARK: - waitForInitialDetermination
+
+  /// initで指定された方針にそって、現在進行中の処理を待機させるメソッド
+  /// 本番時は最大で呼び出し時に指定された時間だけ待機させる
+  /// 指定された時間以下でStateが変更されると、その時点で待機を終了する
+  /// テスト時には任意のタイミングで待機時間を終了させるような仕様になる
   func waitForInitialDetermination(timeout: TimeInterval) async {
     // .unknownじゃないということは購入状態の判定がすでにでているので、それ以上は処理をおこなわない
     guard state == .unknown else { return }
 
     let sleep = self.sleep
     //　Taskをキャンセルさせるかもしれないので、timeoutTaskとして保持する
+    // ここで作ったTaskはすぐには実行されない。なぜなら現在はこの関数（waitForInitialDetermination）が実行中だから
+    // このTaskと関数はMainActor（AdRemovalManagerが @MainActorなため)上で処理されるが、両者は別々のタスクとして並列実行される
+    // その際に一つのActor上では同時にひとつのタスクしか処理が実行されないため、
+    // waitForInitialDetermination内の await withCheckedContinuation { continuation in　の行でwaitForInitialDeterminationが待機状態になって初めて、このTask内の処理が開始される
     let timeoutTask = Task { [weak self] in
       // 待機開始
       await sleep(timeout)
-      // Taskがキャンセルされていたら何もせずリターン。
+      // Taskがキャンセルされていたら何もせずリターン
       // 指定された待機時間を過ぎたら次の行に進む
       // 指定された待機時間よりも前に購入済みかどうかの判定が出た場合はtimeoutTask.cancel()がよばれキャンセルされる
       // なぜなら判定が早く帰り、stateが変わるとdidSetでresumeWaiters()が呼ばれ、
@@ -102,8 +112,9 @@ final class AdRemovalManager: AdRemovalPurchasing {
       // 時間が経ったのでawait withCheckedContinuationで待機させていたwaitForInitialDeterminationを再開させる
       self?.resumeWaiters()
     }
-    // 待機時間が過ぎるか、それよりも前に購入済みかどうかの判定がでるまでここで処理をとめる
+    // 待機時間が過ぎるか、それよりも前に購入済みかどうかの判定がでるまでここで処理を止める
     await withCheckedContinuation { continuation in
+      // 後から再開させるために現在の実行状態をwaitersに格納して保持する
       waiters.append(continuation)
     }
     // 判定が先に出た場合、役目を終えたtimeoutTaskをキャンセル扱いにする
@@ -111,7 +122,7 @@ final class AdRemovalManager: AdRemovalPurchasing {
   }
 
 
-  // MARK: - Entitlement
+  // MARK: - refreshEntitlement
 
   /// currentEntitlements を問い合わせて、結果で state を上書きする。
   /// 復元のように、問い合わせの結果が最新だと言えるときに使う
@@ -121,11 +132,14 @@ final class AdRemovalManager: AdRemovalPurchasing {
   }
 
 
-  // MARK: - AdRemovalPurchasing
+  // MARK: - displayPrice
 
   func displayPrice() async throws -> String? {
     try await storeKitClient.displayPrice(of: productID)
   }
+
+
+  // MARK: - purchase
 
   func purchase() async throws -> PurchaseOutcome {
     let outcome = try await storeKitClient.purchase(productID)
@@ -138,6 +152,9 @@ final class AdRemovalManager: AdRemovalPurchasing {
     }
     return outcome
   }
+
+
+  // MARK: - restore
 
   /// 設定画面の「購入を復元」から呼ぶ。
   /// sync してから問い合わせるので、その結果で上書きする
@@ -160,9 +177,13 @@ final class AdRemovalManager: AdRemovalPurchasing {
     state = entitled ? .purchased : .notPurchased
   }
 
+  /// waitForInitialDetermination内で待機されている処理を再開させるメソッド
   private func resumeWaiters() {
+    // 一旦、待機している実行状態をpendingに格納する
     let pending = waiters
+    // 待機中の実行状態を全て削除
     waiters.removeAll()
+    // 待機中の実行状態を再開させる
     pending.forEach { $0.resume() }
   }
 }
