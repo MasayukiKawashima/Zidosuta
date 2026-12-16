@@ -116,8 +116,8 @@ class SettingsViewController: UIViewController {
     settingsView.tableView.separatorInset = UIEdgeInsets.zero
     // navigationBarのタイトルの設定
     //      settingsView.navigationBar.titleTextAttributes = [NSAttributedString.Key.font: UIFont(name: "Thonburi-Bold", size: 20)!]
-    // スクロールできないようにする
-    settingsView.tableView.isScrollEnabled = false
+    // 行が画面に収まらない端末でだけスクロールできるようにする
+    settingsView.tableView.alwaysBounceVertical = false
     // セルの高さの自動設定
     settingsView.tableView.rowHeight = UITableView.automaticDimension
 
