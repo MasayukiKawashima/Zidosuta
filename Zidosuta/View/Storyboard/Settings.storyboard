@@ -85,6 +85,21 @@
             </objects>
             <point key="canvasLocation" x="5068" y="1392"/>
         </scene>
+        <!--In App Purchase View Controller-->
+        <scene sceneID="IAP-sc-001">
+            <objects>
+                <viewController storyboardIdentifier="InAppPurchase" id="IAP-vc-001" customClass="InAppPurchaseViewController" customModule="Zidosuta" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="IAP-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="IAP-sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="IAP-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="5985" y="1392"/>
+        </scene>
         <!--設定-->
         <scene sceneID="R54-Zi-dbb">
             <objects>

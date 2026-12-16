@@ -12,7 +12,7 @@ class SettingsView: UIView, NibLoadable {
 
   // MARK: - Properties
 
-  private let cellIdentifiers = ["NotificationTableViewCell", "DeleteDataTableViewCell", "TermsOfUseTableViewCell", "PrivacyPolicyTableViewCell", "ContactTableViewCell", "UpdatesTableViewCell"]
+  private let cellIdentifiers = ["NotificationTableViewCell", "DeleteDataTableViewCell", "TermsOfUseTableViewCell", "PrivacyPolicyTableViewCell", "ContactTableViewCell", "UpdatesTableViewCell", "InAppPurchaseTableViewCell"]
 
   @IBOutlet weak var tableView: UITableView! {
     didSet {
