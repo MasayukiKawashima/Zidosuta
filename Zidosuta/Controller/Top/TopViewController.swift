@@ -30,7 +30,7 @@ class TopViewController: UIViewController {
   // 全データ削除後の更新処理のためプロパティ
   private var shouldReloadDataAfterDeletion: Bool = false
   // 初回レイアウトが完了しているかどうか
-  // 全データ削除後のテーブルビューのリロードをするかどうかの分岐で使用する
+  // 全データ削除後のテーブルビューのリロードをするかどうかの分岐などで使用する
   private var isViewFirstLayoutFinished = false
 
   override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
@@ -81,7 +81,9 @@ class TopViewController: UIViewController {
     return [.weightTableViewCell, .memoTableViewCell, .photoTableViewCell]
   }
 
-  var adBannerProvider: AdMobBannerProviding = AdMobService.shared
+  private var adBannerProvider: AdMobBannerProviding = AdMobService.shared
+  // 広告非表示の購入状態を読む
+  private var adStateProvider: AdRemovalStateProviding = AdRemovalManager.shared
   // 広告を表示するかどうか
   private var shouldShowAd = true
 
@@ -108,6 +110,9 @@ class TopViewController: UIViewController {
   override func viewDidLoad() {
 
     super.viewDidLoad()
+
+    // tableViewの設定より前に、現在の購入状態から広告の有無を決める
+    shouldShowAd = AdDisplayPolicy.showsAd(for: adStateProvider.state)
 
     topView.tableView.delegate = self
     topView.tableView.dataSource = self
@@ -150,6 +155,15 @@ class TopViewController: UIViewController {
   override func viewWillAppear(_ animated: Bool) {
 
     super.viewWillAppear(animated)
+
+    // 設定タブから戻ったときなど、表示の直前に広告非表示の購入状態の変化を反映する
+    if let newValue = AdDisplayPolicy.updatedShowsAd(current: shouldShowAd, state: adStateProvider.state) {
+      shouldShowAd = newValue
+      // 初回レイアウト前なら、このあとの初回表示で新しい値が使われるのでリロードは不要
+      if isViewFirstLayoutFinished {
+        topView.tableView.reloadData()
+      }
+    }
 
     if shouldReloadDataAfterDeletion {
       // レイアウトが完了しているかどうか
@@ -292,7 +306,7 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
   }
 
   // セルの種類に応じた高さ
-  // 広告なしのときは、写真セルを広告セルの高さ分だけ伸ばす
+  // 「写真セルを伸ばす（計算は photoTableViewCellHeight）
   private func cellHeight(of cell: TopPageCell) -> CGFloat {
 
     switch cell {

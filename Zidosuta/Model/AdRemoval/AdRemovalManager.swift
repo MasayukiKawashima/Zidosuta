@@ -185,7 +185,9 @@ final class AdRemovalManager: AdRemovalPurchasing {
     let elapsed = ProcessInfo.processInfo.systemUptime - startedAt
     Self.logger.notice("起動時の判定: \(elapsed, format: .fixed(precision: 3))秒 購入済みかどうか: \(entitled)")
     #endif
-    // （既存のコメントはそのまま）
+
+    // stateが.unknownじゃないということは、storeKitClient.isEntitled以外の処理で購入状態がすでに確定しているということ
+    // その場合で問い合わせが返ってきてもその情報は古いものなので、なにもせずReturnする
     guard state == .unknown else { return }
     state = entitled ? .purchased : .notPurchased
   }
