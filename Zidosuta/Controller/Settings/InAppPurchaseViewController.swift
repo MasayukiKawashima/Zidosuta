@@ -51,6 +51,8 @@ class InAppPurchaseViewController: UIViewController {
     inAppPurchaseView.tableView.dataSource = self
     inAppPurchaseView.tableView.alwaysBounceVertical = false
     inAppPurchaseView.tableView.rowHeight = UITableView.automaticDimension
+    inAppPurchaseView.tableView.estimatedSectionFooterHeight = 80
+    inAppPurchaseView.tableView.sectionFooterHeight = UITableView.automaticDimension
   }
 
   override func loadView() {
@@ -105,6 +107,37 @@ extension InAppPurchaseViewController: UITableViewDelegate, UITableViewDataSourc
   func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
 
     return TableViewCellHeight
+  }
+
+  // 説明文のフッターを表示
+  func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
+
+    return setUpDescriptionFooterView()
+  }
+
+  // アプリ内購入の説明文を表示するフッターを作成
+  private func setUpDescriptionFooterView() -> UIView {
+
+    let footerView = UIView()
+    let textView = UITextView()
+
+    textView.translatesAutoresizingMaskIntoConstraints = false
+    textView.text = InAppPurchaseString.AdRemoval.footerText
+    textView.textColor = .darkGray
+    textView.backgroundColor = .clear
+    textView.isScrollEnabled = false
+    textView.isEditable = false
+    textView.isSelectable = false
+    textView.textContainer.lineBreakMode = .byCharWrapping
+    footerView.addSubview(textView)
+
+    NSLayoutConstraint.activate([
+      textView.leadingAnchor.constraint(equalTo: footerView.leadingAnchor, constant: 16),
+      textView.trailingAnchor.constraint(equalTo: footerView.trailingAnchor, constant: -16),
+      textView.topAnchor.constraint(equalTo: footerView.topAnchor),
+      textView.bottomAnchor.constraint(equalTo: footerView.bottomAnchor)
+    ])
+    return footerView
   }
 }
 
