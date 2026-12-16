@@ -42,9 +42,9 @@ class SettingsViewController: UIViewController {
       case .deleteDataTableViewCell:
         return (section: 0, row: 1)
       case .termsOfUseTableViewCell:
-        return (section: 1, row: 0)
+        return (section: 2, row: 0)
       case .privacyPolicyTableViewCell:
-        return (section: 1, row: 1)
+        return (section: 2, row: 1)
       }
     }
   }
@@ -52,6 +52,7 @@ class SettingsViewController: UIViewController {
   enum SettingPageCells: Int, CaseIterable {
     case notificationTableViewCell
     case deleteDataTableViewCell
+    case inAppPurchaseTableViewCell
     case termsOfUseTableViewCell
     case privacyPolicyTableViewCell
     case updatesTableViewCell
@@ -61,8 +62,10 @@ class SettingsViewController: UIViewController {
       switch self {
       case .notificationTableViewCell, .deleteDataTableViewCell:
         return 0
-      case .termsOfUseTableViewCell, .privacyPolicyTableViewCell, .contactTableViewCell, .updatesTableViewCell:
+      case .inAppPurchaseTableViewCell:
         return 1
+      case .termsOfUseTableViewCell, .privacyPolicyTableViewCell, .contactTableViewCell, .updatesTableViewCell:
+        return 2
       }
     }
 
@@ -72,6 +75,8 @@ class SettingsViewController: UIViewController {
         return "NotificationTableViewCell"
       case .deleteDataTableViewCell:
         return "DeleteDataTableViewCell"
+      case .inAppPurchaseTableViewCell:
+        return "InAppPurchaseTableViewCell"
       case .termsOfUseTableViewCell:
         return "TermsOfUseTableViewCell"
       case .privacyPolicyTableViewCell:
@@ -81,6 +86,12 @@ class SettingsViewController: UIViewController {
       case .contactTableViewCell:
         return "ContactTableViewCell"
       }
+    }
+
+    // セクションの数を返すプロパティ
+    static var numberOfSections: Int {
+
+      return Set(SettingPageCells.allCases.map {$0.sectionNumber}).count
     }
 
     // セクションごとのケースを返すメソッド
@@ -140,7 +151,7 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
 
   func numberOfSections(in tableView: UITableView) -> Int {
 
-    return 2
+    return SettingPageCells.numberOfSections
   }
 
   // セル数の設定
@@ -190,6 +201,12 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
 
     case .deleteDataTableViewCell:
       let cell = preCastCell as! DeleteDataTableViewCell
+      cell.selectionStyle = UITableViewCell.SelectionStyle.none
+      cell.delegate = self
+      return cell
+
+    case .inAppPurchaseTableViewCell:
+      let cell = preCastCell as! InAppPurchaseTableViewCell
       cell.selectionStyle = UITableViewCell.SelectionStyle.none
       cell.delegate = self
       return cell
@@ -432,3 +449,14 @@ extension SettingsViewController: UpdatesTableViewCellDelegate {
     return updatesDisplayViewController
   }
 }
+
+// MARK: - InAppPurchaseTableViewCellDelegate
+
+extension SettingsViewController: InAppPurchaseTableViewCellDelegate {
+
+  func inAppPurchaseTransitionButtonAction() {
+
+    // TODO: 後でアプリ内購入画面への遷移を追加する
+  }
+}
+
