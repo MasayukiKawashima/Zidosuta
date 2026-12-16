@@ -456,7 +456,9 @@ extension SettingsViewController: InAppPurchaseTableViewCellDelegate {
 
   func inAppPurchaseTransitionButtonAction() {
 
-    // TODO: 後でアプリ内購入画面への遷移を追加する
+    let storyBoard = UIStoryboard(name: "Settings", bundle: nil)
+    guard let inAppPurchaseViewController = storyBoard.instantiateViewController(withIdentifier: "InAppPurchase") as? InAppPurchaseViewController else { return }
+    self.navigationController?.pushViewController(inAppPurchaseViewController, animated: true)
   }
 }
 

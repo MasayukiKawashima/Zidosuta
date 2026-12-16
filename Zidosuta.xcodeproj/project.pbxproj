@@ -64,6 +64,7 @@
 		FA5D8AE030D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA5D8ADF30D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib */; };
 		FA5D8AE330D2D67E001C5093 /* InAppPurchaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8AE230D2D67E001C5093 /* InAppPurchaseView.swift */; };
 		FA5D8AE530D2D68D001C5093 /* InAppPurchaseView.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA5D8AE430D2D68D001C5093 /* InAppPurchaseView.xib */; };
+		FA5D8AE730D2D7C8001C5093 /* InAppPurchaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8AE630D2D7C8001C5093 /* InAppPurchaseViewController.swift */; };
 		FA5DF1C92D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5DF1C82D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift */; };
 		FA61F05C2FC3F89300E7D7F1 /* LiquidGlassSupporting.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA61F05B2FC3F89300E7D7F1 /* LiquidGlassSupporting.swift */; };
 		FA61F0612FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA61F0602FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift */; };
@@ -269,6 +270,7 @@
 		FA5D8ADF30D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = InAppPurchaseTableViewCell.xib; sourceTree = "<group>"; };
 		FA5D8AE230D2D67E001C5093 /* InAppPurchaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppPurchaseView.swift; sourceTree = "<group>"; };
 		FA5D8AE430D2D68D001C5093 /* InAppPurchaseView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = InAppPurchaseView.xib; sourceTree = "<group>"; };
+		FA5D8AE630D2D7C8001C5093 /* InAppPurchaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppPurchaseViewController.swift; sourceTree = "<group>"; };
 		FA5DF1C82D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+AdjustmentOfappearance.swift"; sourceTree = "<group>"; };
 		FA61F05B2FC3F89300E7D7F1 /* LiquidGlassSupporting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassSupporting.swift; sourceTree = "<group>"; };
 		FA61F0602FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIBarButtonItem+LiquidGlassSupporting.swift"; sourceTree = "<group>"; };
@@ -1013,6 +1015,7 @@
 				FA9E8C432D14649300A05E55 /* TermsDisplayViewController.swift */,
 				FAD9B7D42FDEE49A00F49466 /* UpdatesDisplayViewController.swift */,
 				FAA9E72D2FA4E78D00CBED1E /* Constant */,
+				FA5D8AE630D2D7C8001C5093 /* InAppPurchaseViewController.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -1573,6 +1576,7 @@
 				FAC9EF1F2D0C0B5C00DE1E64 /* SettingsNavigationController.swift in Sources */,
 				FAC9EF202D0C0B5C00DE1E64 /* SettingsViewController.swift in Sources */,
 				FA0573042FDFFC4600486AD7 /* ZidosutaUpdatesResponse.swift in Sources */,
+				FA5D8AE730D2D7C8001C5093 /* InAppPurchaseViewController.swift in Sources */,
 				FAA9E73A2FA5566300CBED1E /* NotificationAlertString.swift in Sources */,
 				FAC9EF212D0C0B5C00DE1E64 /* GraphPageViewController.swift in Sources */,
 				FAC9EF292D0C11A000DE1E64 /* Notification.swift in Sources */,
