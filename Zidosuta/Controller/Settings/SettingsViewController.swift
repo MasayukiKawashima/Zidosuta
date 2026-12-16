@@ -253,7 +253,7 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
     let footerView = UIView()
     footerView.backgroundColor = .clear
 
-    if section == 0 {
+    if section == 0 || section == 1 {
       return footerView
     }
     return nil
@@ -261,9 +261,9 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
 
   func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
 
-    if section == 0 {
+    if section == 0 || section == 1 {
       return 25
-    } else if section == 1 {
+    } else if section == 2 {
       return UITableView.automaticDimension
     }
     return 0
