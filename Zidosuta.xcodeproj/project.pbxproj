@@ -60,6 +60,8 @@
 		FA5D8AD330D0EEE3001C5093 /* MockStoreKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8AD230D0EEE3001C5093 /* MockStoreKitClient.swift */; };
 		FA5D8AD530D0EF14001C5093 /* MockAdMobSDKStarting.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8AD430D0EF14001C5093 /* MockAdMobSDKStarting.swift */; };
 		FA5D8AD730D0EF35001C5093 /* ControlledSleeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8AD630D0EF35001C5093 /* ControlledSleeper.swift */; };
+		FA5D8ADE30D2C79E001C5093 /* InAppPurchaseTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8ADD30D2C79E001C5093 /* InAppPurchaseTableViewCell.swift */; };
+		FA5D8AE030D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA5D8ADF30D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib */; };
 		FA5DF1C92D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5DF1C82D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift */; };
 		FA61F05C2FC3F89300E7D7F1 /* LiquidGlassSupporting.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA61F05B2FC3F89300E7D7F1 /* LiquidGlassSupporting.swift */; };
 		FA61F0612FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA61F0602FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift */; };
@@ -261,6 +263,8 @@
 		FA5D8AD230D0EEE3001C5093 /* MockStoreKitClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockStoreKitClient.swift; sourceTree = "<group>"; };
 		FA5D8AD430D0EF14001C5093 /* MockAdMobSDKStarting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAdMobSDKStarting.swift; sourceTree = "<group>"; };
 		FA5D8AD630D0EF35001C5093 /* ControlledSleeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlledSleeper.swift; sourceTree = "<group>"; };
+		FA5D8ADD30D2C79E001C5093 /* InAppPurchaseTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppPurchaseTableViewCell.swift; sourceTree = "<group>"; };
+		FA5D8ADF30D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = InAppPurchaseTableViewCell.xib; sourceTree = "<group>"; };
 		FA5DF1C82D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+AdjustmentOfappearance.swift"; sourceTree = "<group>"; };
 		FA61F05B2FC3F89300E7D7F1 /* LiquidGlassSupporting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassSupporting.swift; sourceTree = "<group>"; };
 		FA61F0602FC3FA9400E7D7F1 /* UIBarButtonItem+LiquidGlassSupporting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIBarButtonItem+LiquidGlassSupporting.swift"; sourceTree = "<group>"; };
@@ -561,6 +565,7 @@
 				FAD9B7CF2FDED78C00F49466 /* Updates */,
 				FAAB98552D1864F70034F243 /* Contact */,
 				FA22110E2CFF1A23005C622D /* BaseView */,
+				FA5D8ADC30D2C79E001C5093 /* InAppPurchase */,
 			);
 			path = Cell;
 			sourceTree = "<group>";
@@ -646,6 +651,15 @@
 				FA5D8AD630D0EF35001C5093 /* ControlledSleeper.swift */,
 			);
 			path = Mocks;
+			sourceTree = "<group>";
+		};
+		FA5D8ADC30D2C79E001C5093 /* InAppPurchase */ = {
+			isa = PBXGroup;
+			children = (
+				FA5D8ADD30D2C79E001C5093 /* InAppPurchaseTableViewCell.swift */,
+				FA5D8ADF30D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib */,
+			);
+			path = InAppPurchase;
 			sourceTree = "<group>";
 		};
 		FA61F05D2FC3FA1C00E7D7F1 /* LiquidGlassSupporting */ = {
@@ -1271,6 +1285,7 @@
 				FA22111C2CFF5E4E005C622D /* NotificationTimeEditTableViewCell.xib in Resources */,
 				FA68AF2A2A135F7100B69D4A /* Assets.xcassets in Resources */,
 				FAFF6F612A21C60F0092A1A3 /* MemoTableViewCell.xib in Resources */,
+				FA5D8AE030D2C7BE001C5093 /* InAppPurchaseTableViewCell.xib in Resources */,
 				FABF360A2A283CFF007D91DB /* GraphView.xib in Resources */,
 				FAAB98592D1865410034F243 /* ContactTableViewCell.xib in Resources */,
 				FAC9EF3B2D0C4EC700DE1E64 /* DeleteAllDataTableViewCell.xib in Resources */,
@@ -1515,6 +1530,7 @@
 				FA5DF1C92D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift in Sources */,
 				FA10AD132CDDC2F900AF9404 /* WeightTextFieldValidation.swift in Sources */,
 				FA0572F12FDFB4CB00486AD7 /* APIClient.swift in Sources */,
+				FA5D8ADE30D2C79E001C5093 /* InAppPurchaseTableViewCell.swift in Sources */,
 				FAC9EF2F2D0C11E000DE1E64 /* TopDateManager.swift in Sources */,
 				FA42FA3A2A70B2DC00C60F9E /* DateRangeCalculator.swift in Sources */,
 				FAD88E752FE506E4006B6667 /* FetchUpdatesAlertString.swift in Sources */,
