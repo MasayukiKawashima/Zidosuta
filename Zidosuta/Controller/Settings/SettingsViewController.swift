@@ -146,14 +146,7 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
   // セル数の設定
   func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 
-    switch section {
-    case 0:
-      return 2
-    case 1:
-      return 4
-    default:
-      return 0
-    }
+    return SettingPageCells.cases(forSection: section).count
   }
 
   // 各セルの内容の設定
