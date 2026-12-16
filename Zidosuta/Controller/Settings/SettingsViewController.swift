@@ -461,4 +461,3 @@ extension SettingsViewController: InAppPurchaseTableViewCellDelegate {
     self.navigationController?.pushViewController(inAppPurchaseViewController, animated: true)
   }
 }
-
