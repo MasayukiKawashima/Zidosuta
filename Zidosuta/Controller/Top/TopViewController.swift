@@ -88,8 +88,6 @@ class TopViewController: UIViewController {
   private var shouldShowAd = true
 
 
-
-
   // MARK: - Enums
 
   // セル周り設定用の列挙体
