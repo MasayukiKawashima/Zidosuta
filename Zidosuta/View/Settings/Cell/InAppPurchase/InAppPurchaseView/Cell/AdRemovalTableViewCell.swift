@@ -24,11 +24,7 @@ class AdRemovalTableViewCell: UITableViewCell {
   @IBOutlet weak var mainBackgroundView: MainBackgroundView!
   @IBOutlet weak var titleLabel: UILabel!
   @IBOutlet weak var statusLabel: UILabel!
-  @IBOutlet weak var purchaseButton: UIButton! {
-    didSet {
-      purchaseButton.tintColor = .darkGray
-    }
-  }
+  @IBOutlet weak var purchaseButton: UIButton!
 
   weak var delegate: AdRemovalTableViewCellDelegate?
 
