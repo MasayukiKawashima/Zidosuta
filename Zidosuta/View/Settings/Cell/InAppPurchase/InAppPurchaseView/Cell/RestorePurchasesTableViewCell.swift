@@ -23,11 +23,7 @@ class RestorePurchasesTableViewCell: UITableViewCell {
   @IBOutlet weak var shadowLayerView: ShadowLayerView!
   @IBOutlet weak var mainBackgroundView: MainBackgroundView!
   @IBOutlet weak var titleLabel: UILabel!
-  @IBOutlet weak var restoreButton: UIButton! {
-    didSet {
-      restoreButton.tintColor = .darkGray
-    }
-  }
+  @IBOutlet weak var restoreButton: UIButton!
 
   weak var delegate: RestorePurchasesTableViewCellDelegate?
 
