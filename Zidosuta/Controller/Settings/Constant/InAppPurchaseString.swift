@@ -17,7 +17,7 @@ enum InAppPurchaseString {
     以前に購入された方は、「購入の復元」から広告を非表示にできます。
     """
   }
-  
+
   enum PurchasePending {
 
     static let message = "購入の承認待ちです。\n承認されると、広告が表示されなくなります。"
