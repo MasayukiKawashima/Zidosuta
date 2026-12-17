@@ -14,7 +14,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   // MARK: - Properties
 
   var window: UIWindow?
-  /// 起動時に購入状態の判定を待つ上限（秒）。仮の値で、ステップ8の実測で決める
+  /// 起動時に購入状態の判定を待つ上限（秒）。
+  /// 実機の測定では最長0.033秒だったが、判定が遅れる場合に備えて余裕を持たせている
   private static let purchaseStateDeterminationTimeout: TimeInterval = 0.8
 
 
