@@ -9,8 +9,12 @@ import Foundation
 
 enum InAppPurchaseString {
 
+  static let okActionTitle = "OK"
+
   enum AdRemoval {
 
+    static let pricePlaceholder = "¥ ---"
+    static let purchasedStatus = "購入済み"
     static let footerText = """
     広告非表示を購入すると、アプリ内の広告が表示されなくなります。
     お支払いは一度だけで、月額料金などはかかりません。
