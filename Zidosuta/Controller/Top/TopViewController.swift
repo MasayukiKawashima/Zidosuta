@@ -306,7 +306,7 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
   }
 
   // セルの種類に応じた高さ
-  // 「写真セルを伸ばす（計算は photoTableViewCellHeight）
+  // 広告なしのときは、写真セルを伸ばす（高さの計算は photoTableViewCellHeight）
   private func cellHeight(of cell: TopPageCell) -> CGFloat {
 
     switch cell {

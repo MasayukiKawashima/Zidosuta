@@ -85,7 +85,7 @@ struct StoreKitClient: StoreKitClientProtocol {
       return .pending
     case .userCancelled:
       return .cancelled
-    // 将来的にProduct.PurchaseResultのケースが追加された時のために @unknown をつける
+      // 将来的にProduct.PurchaseResultのケースが追加された時のために @unknown をつける
     @unknown default:
       return .cancelled
     }
@@ -93,6 +93,11 @@ struct StoreKitClient: StoreKitClientProtocol {
 
   // 端末内の購入記録を手動で同期（AppStoreのサーバーの記録と同期）
   func sync() async throws {
-    try await AppStore.sync()
+    do {
+      try await AppStore.sync()
+    } catch StoreKitError.userCancelled {
+      // 画面側が StoreKit を import せずにキャンセルを区別できるよう、独自のエラーに変換する
+      throw StoreKitClientError.cancelled
+    }
   }
 }
