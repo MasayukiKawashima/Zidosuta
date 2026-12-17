@@ -23,6 +23,8 @@ enum StoreKitClientError: Error {
   case productNotFound
   /// 取引の署名を検証できなかった
   case unverified
+  /// ユーザーが App Store の認証画面をキャンセルした（購入の復元）
+  case cancelled
 }
 
 protocol StoreKitClientProtocol: Sendable {
