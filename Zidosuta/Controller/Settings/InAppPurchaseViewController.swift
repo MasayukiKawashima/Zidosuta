@@ -53,6 +53,16 @@ class InAppPurchaseViewController: UIViewController {
   enum InAppPurchaseViewCell: Int, CaseIterable {
     case adRemovalTableViewCell
     case restorePurchasesTableViewCell
+    case specifiedCommercialTransactionsTableViewCell
+
+    var sectionNumber: Int {
+      switch self {
+      case .adRemovalTableViewCell, .restorePurchasesTableViewCell:
+        return 0
+      case .specifiedCommercialTransactionsTableViewCell:
+        return 1
+      }
+    }
 
     var identifier: String {
       switch self {
@@ -60,7 +70,21 @@ class InAppPurchaseViewController: UIViewController {
         return "AdRemovalTableViewCell"
       case .restorePurchasesTableViewCell:
         return "RestorePurchasesTableViewCell"
+      case .specifiedCommercialTransactionsTableViewCell:
+        return "SpecifiedCommercialTransactionsTableViewCell"
       }
+    }
+
+    // セクションの数を返すプロパティ
+    static var numberOfSections: Int {
+
+      return Set(InAppPurchaseViewCell.allCases.map {$0.sectionNumber}).count
+    }
+
+    // セクションごとのケースを返すメソッド
+    static func cases(forSection section: Int) -> [InAppPurchaseViewCell] {
+
+      return InAppPurchaseViewCell.allCases.filter {$0.sectionNumber == section}
     }
   }
 
@@ -138,18 +162,25 @@ class InAppPurchaseViewController: UIViewController {
 
 extension InAppPurchaseViewController: UITableViewDelegate, UITableViewDataSource {
 
+  // セクション数の設定
+  func numberOfSections(in tableView: UITableView) -> Int {
+
+    return InAppPurchaseViewCell.numberOfSections
+  }
+
   // セル数の設定
   func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 
-    return InAppPurchaseViewCell.allCases.count
+    return InAppPurchaseViewCell.cases(forSection: section).count
   }
 
   // 各セルの内容の設定
   func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 
-    guard let cellType = InAppPurchaseViewCell(rawValue: indexPath.row) else {
-      return UITableViewCell()
-    }
+    // 現在設定しているセクションのセルを取得
+    let sectionCells = InAppPurchaseViewCell.cases(forSection: indexPath.section)
+    // 現在設定している行に対応するセルを取得
+    let cellType = sectionCells[indexPath.row]
     // セルを生成（キャスト前）
     let preCastCell = tableView.dequeueReusableCell(withIdentifier: cellType.identifier, for: indexPath)
 
@@ -169,6 +200,12 @@ extension InAppPurchaseViewController: UITableViewDelegate, UITableViewDataSourc
       cell.delegate = self
       cell.restoreButton.isEnabled = !isProcessing
       return cell
+
+    case .specifiedCommercialTransactionsTableViewCell:
+      let cell = preCastCell as! SpecifiedCommercialTransactionsTableViewCell
+      cell.selectionStyle = UITableViewCell.SelectionStyle.none
+      cell.delegate = self
+      return cell
     }
   }
 
@@ -183,10 +220,24 @@ extension InAppPurchaseViewController: UITableViewDelegate, UITableViewDataSourc
     return TableViewCellHeight
   }
 
-  // 説明文のフッターを表示
+  // 説明文のフッターを表示（セクション0だけ）
   func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
 
-    return setUpDescriptionFooterView()
+    // 特定商取引法に基づく表記のセクションには説明文を出さない
+    if section == 0 {
+      return setUpDescriptionFooterView()
+    }
+    return nil
+  }
+
+  // フッターの高さを設定
+  func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+
+    // セクション0は説明文に合わせて可変、セクション1には余分な余白を作らない
+    if section == 0 {
+      return UITableView.automaticDimension
+    }
+    return 0
   }
 
   // アプリ内購入の説明文を表示するフッターを作成
@@ -209,7 +260,8 @@ extension InAppPurchaseViewController: UITableViewDelegate, UITableViewDataSourc
       textView.leadingAnchor.constraint(equalTo: footerView.leadingAnchor, constant: 16),
       textView.trailingAnchor.constraint(equalTo: footerView.trailingAnchor, constant: -16),
       textView.topAnchor.constraint(equalTo: footerView.topAnchor),
-      textView.bottomAnchor.constraint(equalTo: footerView.bottomAnchor)
+      // 説明文と、その下の行（特定商取引法に基づく表記）の間に余白を作る
+      textView.bottomAnchor.constraint(equalTo: footerView.bottomAnchor, constant: -16)
     ])
     return footerView
   }
@@ -289,5 +341,16 @@ extension InAppPurchaseViewController: RestorePurchasesTableViewCellDelegate {
         showResultAlert(message: message)
       }
     }
+  }
+}
+
+
+// MARK: - SpecifiedCommercialTransactionsTableViewCellDelegate
+
+extension InAppPurchaseViewController: SpecifiedCommercialTransactionsTableViewCellDelegate {
+
+  func specifiedCommercialTransactionsTransitionButtonAction() {
+
+    // TODO: 特定商取引法に基づく表記の画面へ遷移する処理を段階3で実装する
   }
 }
