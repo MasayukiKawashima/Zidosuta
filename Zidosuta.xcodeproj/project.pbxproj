@@ -54,6 +54,8 @@
 		FA42FA482A7F2F6500C60F9E /* MonthAdjuster.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA42FA472A7F2F6500C60F9E /* MonthAdjuster.swift */; };
 		FA42FA4A2A7F3BE600C60F9E /* MonthAdjusterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA42FA492A7F3BE600C60F9E /* MonthAdjusterTests.swift */; };
 		FA42FA522A81D8CC00C60F9E /* CustomMarkerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA42FA512A81D8CC00C60F9E /* CustomMarkerView.swift */; };
+		FA4A88C930D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4A88C830D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.xib */; };
+		FA4A88CA30D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4A88C730D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.swift */; };
 		FA4D29A32A64F93900C2C5E6 /* GraphContentCreator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4D29A22A64F93900C2C5E6 /* GraphContentCreator.swift */; };
 		FA5D8ACE30D0EE5E001C5093 /* AdDisplayPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8ACD30D0EE5E001C5093 /* AdDisplayPolicyTests.swift */; };
 		FA5D8AD030D0EE84001C5093 /* AdRemovalManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5D8ACF30D0EE84001C5093 /* AdRemovalManagerTests.swift */; };
@@ -265,6 +267,8 @@
 		FA42FA472A7F2F6500C60F9E /* MonthAdjuster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthAdjuster.swift; sourceTree = "<group>"; };
 		FA42FA492A7F3BE600C60F9E /* MonthAdjusterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthAdjusterTests.swift; sourceTree = "<group>"; };
 		FA42FA512A81D8CC00C60F9E /* CustomMarkerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomMarkerView.swift; sourceTree = "<group>"; };
+		FA4A88C730D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecifiedCommercialTransactionsTableViewCell.swift; sourceTree = "<group>"; };
+		FA4A88C830D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SpecifiedCommercialTransactionsTableViewCell.xib; sourceTree = "<group>"; };
 		FA4D29A22A64F93900C2C5E6 /* GraphContentCreator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphContentCreator.swift; sourceTree = "<group>"; };
 		FA5D8ACD30D0EE5E001C5093 /* AdDisplayPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdDisplayPolicyTests.swift; sourceTree = "<group>"; };
 		FA5D8ACF30D0EE84001C5093 /* AdRemovalManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdRemovalManagerTests.swift; sourceTree = "<group>"; };
@@ -696,6 +700,8 @@
 				FA5D8AEB30D2D9F4001C5093 /* AdRemovalTableViewCell.xib */,
 				FA5D8AED30D2DA00001C5093 /* RestorePurchasesTableViewCell.swift */,
 				FA5D8AEF30D2DA1F001C5093 /* RestorePurchasesTableViewCell.xib */,
+				FA4A88C730D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.swift */,
+				FA4A88C830D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.xib */,
 			);
 			path = Cell;
 			sourceTree = "<group>";
@@ -1341,6 +1347,7 @@
 				FAD64E7E2FE100050081D564 /* UpdatesDisplayTableViewCell.xib in Resources */,
 				FAD9B7D32FDED82600F49466 /* UpdatesTableViewCell.xib in Resources */,
 				FA32F4C52A32BFCF0058FD32 /* NotificationTableViewCell.xib in Resources */,
+				FA4A88C930D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.xib in Resources */,
 				FA5D8AE530D2D68D001C5093 /* InAppPurchaseView.xib in Resources */,
 				FA8069182EE6862E0013CBB3 /* SelectedDateDisplayTableViewCell.xib in Resources */,
 				FA9E8C422D14643E00A05E55 /* TermsDisplayView.xib in Resources */,
@@ -1568,6 +1575,7 @@
 				FA622D5630D03E9900B8CD26 /* AdRemovalStateProviding.swift in Sources */,
 				FA97A9752D014EF800BC85A8 /* NotificationRegisterTableViewCell.swift in Sources */,
 				FAC9EF2D2D0C11C200DE1E64 /* LocalNotificationManager.swift in Sources */,
+				FA4A88CA30D557A700B3DA30 /* SpecifiedCommercialTransactionsTableViewCell.swift in Sources */,
 				FAC0A8A82D06D3010074D818 /* Date+ConvertDateToNotificationTimeString.swift in Sources */,
 				FA10AD202CDE3B8A00AF9404 /* MemoTextFieldValidation.swift in Sources */,
 				FA5DF1C92D3CFB6A006F5ECA /* UIButton+AdjustmentOfappearance.swift in Sources */,
