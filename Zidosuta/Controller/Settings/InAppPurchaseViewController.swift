@@ -88,6 +88,9 @@ class InAppPurchaseViewController: UIViewController {
     }
   }
 
+
+  // MARK: - LifeCycle
+
   override func viewWillAppear(_ animated: Bool) {
 
     super.viewWillAppear(animated)
@@ -97,9 +100,6 @@ class InAppPurchaseViewController: UIViewController {
     // 前回の表示で価格の取得に失敗していた場合の再取得も兼ねる
     loadAdRemovalPrice()
   }
-
-
-  // MARK: - LifeCycle
 
   override func viewDidLoad() {
 
@@ -351,6 +351,9 @@ extension InAppPurchaseViewController: SpecifiedCommercialTransactionsTableViewC
 
   func specifiedCommercialTransactionsTransitionButtonAction() {
 
-    // TODO: 特定商取引法に基づく表記の画面へ遷移する処理を段階3で実装する
+    let storyBoard = UIStoryboard(name: "Settings", bundle: nil)
+    guard let termsDisplayViewController = storyBoard.instantiateViewController(withIdentifier: "TermsDisplay") as? TermsDisplayViewController else { return }
+    termsDisplayViewController.termsType = .specifiedCommercialTransactions
+    navigationController?.pushViewController(termsDisplayViewController, animated: true)
   }
 }

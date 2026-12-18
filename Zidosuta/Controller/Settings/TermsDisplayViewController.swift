@@ -30,6 +30,7 @@ class TermsDisplayViewController: UIViewController {
   enum TermsType {
     case termsOfUse
     case privacyPolicy
+    case specifiedCommercialTransactions
 
     var url: URL? {
       switch self {
@@ -37,6 +38,8 @@ class TermsDisplayViewController: UIViewController {
         return URL(string: "https://night-beryl-de2.notion.site/1619e6db1ebc801297fdfef8e61cc911")
       case .privacyPolicy:
         return URL(string: "https://night-beryl-de2.notion.site/1619e6db1ebc801097eed65897bb162f")
+      case .specifiedCommercialTransactions:
+        return URL(string: "https://night-beryl-de2.notion.site/43a9e6db1ebc80d2b520f28114d4a37d")
       }
     }
   }
