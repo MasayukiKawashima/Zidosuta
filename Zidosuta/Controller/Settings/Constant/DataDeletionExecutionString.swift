@@ -11,6 +11,9 @@ enum DataDeletionExecutionString {
 
   enum DeleteAllData {
 
-    static let footerText = "体重、ひとことメモ、写真、通知設定が全て削除されます"
+    static let footerText = """
+体重、ひとことメモ、写真、通知設定が全て削除されます。
+アプリ内で購入した内容は削除されません。
+"""
   }
 }

@@ -48,6 +48,10 @@ class DataDeletionExecutionViewController: UIViewController {
     dataDeletionExecutionView.tableView.dataSource = self
     dataDeletionExecutionView.tableView.isScrollEnabled = false
     dataDeletionExecutionView.tableView.rowHeight = UITableView.automaticDimension
+
+    // 説明文の行数に合わせて、フッターの高さを自動で決める
+    dataDeletionExecutionView.tableView.estimatedSectionFooterHeight = 50
+    dataDeletionExecutionView.tableView.sectionFooterHeight = UITableView.automaticDimension
     // Do any additional setup after loading the view.
   }
 
@@ -116,9 +120,10 @@ extension DataDeletionExecutionViewController: UITableViewDelegate, UITableViewD
     footerView.addSubview(textView)
 
     NSLayoutConstraint.activate([
-      textView.centerXAnchor.constraint(equalTo: footerView.centerXAnchor),
-      textView.centerYAnchor.constraint(equalTo: footerView.centerYAnchor),
-      footerView.heightAnchor.constraint(equalToConstant: 30)
+      textView.leadingAnchor.constraint(equalTo: footerView.leadingAnchor, constant: 16),
+      textView.trailingAnchor.constraint(equalTo: footerView.trailingAnchor, constant: -16),
+      textView.topAnchor.constraint(equalTo: footerView.topAnchor),
+      textView.bottomAnchor.constraint(equalTo: footerView.bottomAnchor)
     ])
     return footerView
   }
