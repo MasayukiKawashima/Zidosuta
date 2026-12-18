@@ -24,7 +24,7 @@ enum InAppPurchaseString {
 
   enum PurchasePending {
 
-    static let message = "購入の承認待ちです。\n承認されると、広告が表示されなくなります。"
+    static let message = "購入の承認待ちです。"
   }
 
   enum PurchaseFailed {
@@ -39,7 +39,7 @@ enum InAppPurchaseString {
 
   enum NothingToRestore {
 
-    static let message = "復元できる購入が見つかりませんでした。\n購入時と同じApple Accountでサインインしているかご確認ください。"
+    static let message = "復元できる購入情報が見つかりませんでした。"
   }
 
   enum RestoreFailed {
