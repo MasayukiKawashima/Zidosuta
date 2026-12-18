@@ -12,7 +12,7 @@ class InAppPurchaseView: UIView, NibLoadable {
 
   // MARK: - Properties
 
-  private let cellIdentifiers: [String] = ["AdRemovalTableViewCell", "RestorePurchasesTableViewCell"]
+  private let cellIdentifiers: [String] = ["AdRemovalTableViewCell", "RestorePurchasesTableViewCell", "SpecifiedCommercialTransactionsTableViewCell"]
 
   @IBOutlet weak var tableView: UITableView! {
     didSet {
