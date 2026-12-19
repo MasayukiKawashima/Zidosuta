@@ -47,7 +47,7 @@
                             <constraint firstAttribute="trailing" secondItem="4CS-04-bbH" secondAttribute="trailing" constant="8" id="6f9-fw-MLl"/>
                             <constraint firstAttribute="bottom" secondItem="4CS-04-bbH" secondAttribute="bottom" constant="2" id="EOA-fi-MhN"/>
                             <constraint firstItem="4CS-04-bbH" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="VlT-67-jap" secondAttribute="trailing" constant="8" id="Spc-0a-001"/>
-                            <constraint firstItem="VlT-67-jap" firstAttribute="top" secondItem="GQg-8G-O43" secondAttribute="top" constant="8" id="cDI-Vq-cxT"/>
+                            <constraint firstItem="VlT-67-jap" firstAttribute="centerY" secondItem="GQg-8G-O43" secondAttribute="centerY" id="H3Q-XG-hwZ"/>
                             <constraint firstItem="4CS-04-bbH" firstAttribute="top" secondItem="GQg-8G-O43" secondAttribute="top" constant="2" id="g4l-df-BLF"/>
                             <constraint firstItem="VlT-67-jap" firstAttribute="leading" secondItem="GQg-8G-O43" secondAttribute="leading" constant="8" id="x91-VL-wd1"/>
                             <constraint firstItem="4CS-04-bbH" firstAttribute="centerY" secondItem="GQg-8G-O43" secondAttribute="centerY" id="xAG-aS-krJ"/>
