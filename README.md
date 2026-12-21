@@ -42,6 +42,7 @@
 |           | グラフ内データのハイライト機能   　|　
 | 設定画面  | ローカル通知機能           　　　　|
 |       | アプリ内の全ての登録データの削除機能 　 |
+|       |広告非表示機能（アプリ内購入）　　　　　　|
 |       | 利用規約機能            　　　　　　　|
 |       | プライパシーポリシー機能       　　　　|
 |       | 更新情報の確認機能                    |
@@ -59,6 +60,7 @@
 | UI    | UIKit, Storyboard, Xib, SwiftUI |
 | データベース  | Realm, UserDefaults      |
 | グラフ描画   | Charts                        |
+| アプリ内購入 |StoreKit 2                       | 
 | 広告    | AdMob                          |
 | テスト     | XCTest                          |
 | バックエンド |TypeScript, Cloudflare Workers, NotionAPI|
