@@ -8,7 +8,6 @@
 import UIKit
 import PhotosUI
 import RealmSwift
-import GoogleMobileAds
 
 class TopViewController: UIViewController {
 
@@ -31,7 +30,7 @@ class TopViewController: UIViewController {
   // 全データ削除後の更新処理のためプロパティ
   private var shouldReloadDataAfterDeletion: Bool = false
   // 初回レイアウトが完了しているかどうか
-  // 全データ削除後のテーブルビューのリロードをするかどうかの分岐で使用する
+  // 全データ削除後のテーブルビューのリロードをするかどうかの分岐などで使用する
   private var isViewFirstLayoutFinished = false
 
   override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
@@ -54,26 +53,46 @@ class TopViewController: UIViewController {
     }
     return 0
   }
-  // 各セルの高さの定義
+
+  // コンテンツ部分の高さ。画面の高さからナビバー・ステータスバー・タブバーを引いた高さ
+  private var contentHeight: CGFloat {
+    return view.frame.height - navigationBarHeight - statusBarHeight - tabBarHeight
+  }
+  // 各セルの高さ
   private var weightTableViewCellHeight: CGFloat = 70.0
   private var memoTableViewCellHeight: CGFloat = 47.0
   private var photoTableViewCellHeight: CGFloat {
-    let totalHeight = view.frame.height
-    let navigationHeight = navigationBarHeight
-    let statusHeight = statusBarHeight
-    let tabHeight = tabBarHeight
-    let adHeight = adTableViewCellHeight
-
-    return totalHeight - navigationHeight - statusHeight - tabHeight - weightTableViewCellHeight - memoTableViewCellHeight - adHeight
-  }
+     // 広告ありのときは、広告セルの分だけ写真セルを縮める
+     let adHeight = shouldShowAd ? adTableViewCellHeight : 0
+     // 広告なしのときは、写真セルの下に余白を空ける
+     let bottomSpace = shouldShowAd ? 0 : photoBottomSpaceWithoutAd
+     return contentHeight - weightTableViewCellHeight - memoTableViewCellHeight - adHeight - bottomSpace
+   }
   private var adTableViewCellHeight: CGFloat = 53.0
+
+  // 広告なしのときに写真セルの下に空ける余白
+  private var photoBottomSpaceWithoutAd: CGFloat = 5
+  // 行構成
+  // numberOfRowsInSection・cellForRowAt・heightForRowAt・estimatedHeightForRowAt はすべてこれを見る
+  private var tableViewRows: [TopPageCell] {
+    if shouldShowAd {
+      return [.weightTableViewCell, .memoTableViewCell, .photoTableViewCell, .adTableViewCell]
+    }
+    return [.weightTableViewCell, .memoTableViewCell, .photoTableViewCell]
+  }
+
+  private var adBannerProvider: AdMobBannerProviding = AdMobService.shared
+  // 広告非表示の購入状態を読む
+  private var adStateProvider: AdRemovalStateProviding = AdRemovalManager.shared
+  // 広告を表示するかどうか
+  private var shouldShowAd = true
 
 
   // MARK: - Enums
 
   // セル周り設定用の列挙体
-  enum TopPageCell: Int {
-    case weightTableViewCell = 0
+  enum TopPageCell {
+    case weightTableViewCell
     case memoTableViewCell
     case photoTableViewCell
     case adTableViewCell
@@ -92,6 +111,9 @@ class TopViewController: UIViewController {
 
     super.viewDidLoad()
 
+    // tableViewの設定より前に、現在の購入状態から広告の有無を決める
+    shouldShowAd = AdDisplayPolicy.showsAd(for: adStateProvider.state)
+
     topView.tableView.delegate = self
     topView.tableView.dataSource = self
     // キーボードの表示と非表示の監視
@@ -107,16 +129,6 @@ class TopViewController: UIViewController {
     topView.tableView.separatorStyle = .none
 
     setupRealmObserver()
-
-    // ZidosutaUpdatesAPIの仮運用
-
-//    let client = APIClient()
-//    let request = ZidosutaUpdatesRequest()
-//
-//    Task {
-//      let result = try await client.request(request)
-//      print(result)
-//    }
   }
 
   // Realm内のDateDataの全データ削除後のTableViewのリロードを行うためのDateDataを監視のセットアップを行うメソッド
@@ -143,6 +155,15 @@ class TopViewController: UIViewController {
   override func viewWillAppear(_ animated: Bool) {
 
     super.viewWillAppear(animated)
+
+    // 設定タブから戻ったときなど、表示の直前に広告非表示の購入状態の変化を反映する
+    if let newValue = AdDisplayPolicy.updatedShowsAd(current: shouldShowAd, state: adStateProvider.state) {
+      shouldShowAd = newValue
+      // 初回レイアウト前なら、このあとの初回表示で新しい値が使われるのでリロードは不要
+      if isViewFirstLayoutFinished {
+        topView.tableView.reloadData()
+      }
+    }
 
     if shouldReloadDataAfterDeletion {
       // レイアウトが完了しているかどうか
@@ -178,7 +199,7 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
   // TableViewのセクション内のセルの数
   func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 
-    return 4
+    return tableViewRows.count
   }
 
   func numberOfSections(in tableView: UITableView) -> Int {
@@ -189,9 +210,7 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
   // 各セルを内容を設定し表示
   func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 
-    let cell = TopPageCell(rawValue: indexPath.row)
-
-    switch (cell)! {
+    switch tableViewRows[indexPath.row] {
     case .weightTableViewCell:
       let cell = tableView.dequeueReusableCell(withIdentifier: "WeightTableViewCell", for: indexPath) as! WeightTableViewCell
       // セルの選択時のハイライトを非表示にする
@@ -263,55 +282,34 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
     case .adTableViewCell:
       let cell = tableView.dequeueReusableCell(withIdentifier: "AdTableViewCell", for: indexPath) as! AdTableViewCell
       cell.selectionStyle = UITableViewCell.SelectionStyle.none
-      // バナーIDの取得
-      if let bannerID = fetchAdUnitID(key: "TopScreenBannerID") {
-        cell.bannerView.adUnitID = bannerID
-        let width = view.frame.size.width
-
-        // NOTE: GADLargeAnchoredAdaptiveBannerAdSizeWithWidthへの移行は保留中。広告のサイズが変更される可能性があるため。
-        cell.bannerView.adSize = currentOrientationAnchoredAdaptiveBanner(width: width)
-        cell.bannerView.rootViewController = self
-        cell.bannerView.load(Request())
+      // 同じセルではバナーを作り直さない（プレースホルダーは隠さず、届いた広告が手前に重なる）
+      if !cell.hasBanner,
+         let banner = adBannerProvider.makeBannerView(for: .topScreenBanner,
+                                                      width: view.frame.size.width,
+                                                      rootViewController: self) {
+        cell.setBanner(banner)
       }
-
       return cell
     }
   }
 
-  private func fetchAdUnitID(key: String) -> String? {
-
-    guard let adUnitIDs = Bundle.main.object(forInfoDictionaryKey: "AdUnitIDs") as? [String: String] else {
-        return nil
-    }
-    return adUnitIDs[key]
-}
-
   // 各セルの高さの推定値を設定
   func tableView(_ tableView: UITableView, estimatedHeightForRowAt indexPath: IndexPath) -> CGFloat {
 
-    let cell = TopPageCell(rawValue: indexPath.row)
-
-    switch (cell)! {
-    case .weightTableViewCell:
-      return weightTableViewCellHeight
-
-    case .memoTableViewCell:
-      return memoTableViewCellHeight
-
-    case .photoTableViewCell:
-      return photoTableViewCellHeight
-
-    case .adTableViewCell:
-      return adTableViewCellHeight
-    }
+    return cellHeight(of: tableViewRows[indexPath.row])
   }
 
   // セルの高さの設定
   func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
 
-    let cell = TopPageCell(rawValue: indexPath.row)
+    return cellHeight(of: tableViewRows[indexPath.row])
+  }
 
-    switch (cell)! {
+  // セルの種類に応じた高さ
+  // 広告なしのときは、写真セルを伸ばす（高さの計算は photoTableViewCellHeight）
+  private func cellHeight(of cell: TopPageCell) -> CGFloat {
+
+    switch cell {
     case .weightTableViewCell:
       return weightTableViewCellHeight
 
@@ -325,7 +323,17 @@ extension TopViewController: UITableViewDelegate, UITableViewDataSource {
       return adTableViewCellHeight
     }
   }
+
+  // 表示中の写真セルを返す
+  // 写真セルの位置は行構成（tableViewRows）から求める
+  private func visiblePhotoTableViewCell() -> PhotoTableViewCell? {
+
+    guard let row = tableViewRows.firstIndex(of: .photoTableViewCell) else { return nil }
+    let indexPath = IndexPath(row: row, section: 0)
+    return topView.tableView.cellForRow(at: indexPath) as? PhotoTableViewCell
+  }
 }
+
 
 // MARK: - WeightTableViewCellDelegate, MemoTableViewCellDelegate
 
@@ -510,10 +518,10 @@ extension TopViewController: PhotoTableViewCellDelegate, UIImagePickerController
 
       handlePhotoStorageAndRealm(results: results, pickedImage: pickedImage, imageInfo: imageInfo)
       // 取得した写真の表示処理
-      // 現在表示されているPhotoTAbleViewCellのインスタンス取得
-      let photoTableViewCell = topView.tableView.visibleCells[2] as! PhotoTableViewCell
-      // 取得したインスタンスのimageに選択した写真を格納
-      photoTableViewCell.photoImageView.image = pickedImage
+      // 現在表示されている写真セルに選択した写真を表示する
+      if let photoTableViewCell = visiblePhotoTableViewCell() {
+        photoTableViewCell.photoImageView.image = pickedImage
+      }
     }
     // UIImagePickerControllerを閉じる
     picker.dismiss(animated: true, completion: nil)
@@ -538,7 +546,7 @@ extension TopViewController: PhotoTableViewCellDelegate, UIImagePickerController
           self.handlePhotoStorageAndRealm(results: results, pickedImage: pickedImage, imageInfo: imageInfo)
 
           // UI更新
-          if let photoTableViewCell = self.topView.tableView.visibleCells[2] as? PhotoTableViewCell {
+          if let photoTableViewCell = self.visiblePhotoTableViewCell() {
             photoTableViewCell.photoImageView.image = pickedImage
           }
           // 画像セット後にピッカーを閉じる
@@ -891,21 +899,6 @@ extension TopViewController: UITextFieldDelegate {
           print("メモデータを消去しました")
         }
       }
-    }
-  }
-}
-
-
-// MARK: - GADBannerViewDelegate
-
-extension TopViewController: BannerViewDelegate {
-
-  // 広告のロードが成功して、表示準備が完了したときに呼ばれるデリゲートメソッド
-  func bannerViewDidReceiveAd(_ bannerView: BannerView) {
-
-    if let cell = topView.tableView.cellForRow(at: IndexPath(row: 3, section: 0)) as? AdTableViewCell {
-      cell.placeholderView.isHidden = true
-      cell.placeholderLogo.isHidden = true
     }
   }
 }

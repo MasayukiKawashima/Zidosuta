@@ -23,6 +23,7 @@
       }
     },
     {
+      "enabled" : false,
       "target" : {
         "containerPath" : "container:Zidosuta.xcodeproj",
         "identifier" : "FA68AF3C2A135F7200B69D4A",

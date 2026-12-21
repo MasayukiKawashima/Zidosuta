@@ -1,0 +1,25 @@
+// =====================================================================
+// Debug.xcconfig（Git 管理する）
+//
+// 読み込みの順番と値の決まり方：
+//   1. Pods の設定を読み込む
+//   2. Secrets.xcconfig を読み込む（Git 管理外。本番の値が入っている）
+//   3. このファイルに書いたキーで上書きする
+//   xcconfig では同じキーを何度書いても、最後に書いた値が使われる。
+//
+// Secrets.xcconfig を読み込む理由：
+//   - Debug と Release で共通の値（Product ID など）は、リポジトリに載せないために
+//     Secrets.xcconfig にだけ書き、Debug と Release の両方から読み込んで使う。
+//   - AdMob の ID のように Debug だけ別の値にしたいキーは、下の include より後ろに書いて上書きする。
+//   - Secrets.xcconfig の置き場所を変えたら、ここと Release.xcconfig の include のパスも直す。
+//     #include? はファイルが見つからなくてもエラーにならないので、
+//     パスを間違えると共通の値が黙って空になる。
+// =====================================================================
+
+// Debug 用。Pods の設定 → Secrets → テスト用 ID の順に読む
+#include "../Pods/Target Support Files/Pods-Zidosuta/Pods-Zidosuta.debug.xcconfig"
+#include? "../GitIgnoreFiles/xcconfigs/Secrets.xcconfig"
+
+// Debug では常に Google のテスト用 ID を使う（Secrets.xcconfig の本番値を上書きする）
+GADApplicationIdentifier = ca-app-pub-3940256099942544~1458002511
+TOPSCREEN_BANNER_ID = ca-app-pub-3940256099942544/2435281174

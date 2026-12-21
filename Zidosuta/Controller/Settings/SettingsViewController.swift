@@ -42,9 +42,9 @@ class SettingsViewController: UIViewController {
       case .deleteDataTableViewCell:
         return (section: 0, row: 1)
       case .termsOfUseTableViewCell:
-        return (section: 1, row: 0)
+        return (section: 2, row: 0)
       case .privacyPolicyTableViewCell:
-        return (section: 1, row: 1)
+        return (section: 2, row: 1)
       }
     }
   }
@@ -52,6 +52,7 @@ class SettingsViewController: UIViewController {
   enum SettingPageCells: Int, CaseIterable {
     case notificationTableViewCell
     case deleteDataTableViewCell
+    case inAppPurchaseTableViewCell
     case termsOfUseTableViewCell
     case privacyPolicyTableViewCell
     case updatesTableViewCell
@@ -61,8 +62,10 @@ class SettingsViewController: UIViewController {
       switch self {
       case .notificationTableViewCell, .deleteDataTableViewCell:
         return 0
-      case .termsOfUseTableViewCell, .privacyPolicyTableViewCell, .contactTableViewCell, .updatesTableViewCell:
+      case .inAppPurchaseTableViewCell:
         return 1
+      case .termsOfUseTableViewCell, .privacyPolicyTableViewCell, .contactTableViewCell, .updatesTableViewCell:
+        return 2
       }
     }
 
@@ -72,6 +75,8 @@ class SettingsViewController: UIViewController {
         return "NotificationTableViewCell"
       case .deleteDataTableViewCell:
         return "DeleteDataTableViewCell"
+      case .inAppPurchaseTableViewCell:
+        return "InAppPurchaseTableViewCell"
       case .termsOfUseTableViewCell:
         return "TermsOfUseTableViewCell"
       case .privacyPolicyTableViewCell:
@@ -81,6 +86,12 @@ class SettingsViewController: UIViewController {
       case .contactTableViewCell:
         return "ContactTableViewCell"
       }
+    }
+
+    // セクションの数を返すプロパティ
+    static var numberOfSections: Int {
+
+      return Set(SettingPageCells.allCases.map {$0.sectionNumber}).count
     }
 
     // セクションごとのケースを返すメソッド
@@ -105,8 +116,8 @@ class SettingsViewController: UIViewController {
     settingsView.tableView.separatorInset = UIEdgeInsets.zero
     // navigationBarのタイトルの設定
     //      settingsView.navigationBar.titleTextAttributes = [NSAttributedString.Key.font: UIFont(name: "Thonburi-Bold", size: 20)!]
-    // スクロールできないようにする
-    settingsView.tableView.isScrollEnabled = false
+    // 行が画面に収まらない端末でだけスクロールできるようにする
+    settingsView.tableView.alwaysBounceVertical = false
     // セルの高さの自動設定
     settingsView.tableView.rowHeight = UITableView.automaticDimension
 
@@ -140,20 +151,13 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
 
   func numberOfSections(in tableView: UITableView) -> Int {
 
-    return 2
+    return SettingPageCells.numberOfSections
   }
 
   // セル数の設定
   func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 
-    switch section {
-    case 0:
-      return 2
-    case 1:
-      return 4
-    default:
-      return 0
-    }
+    return SettingPageCells.cases(forSection: section).count
   }
 
   // 各セルの内容の設定
@@ -201,6 +205,12 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
       cell.delegate = self
       return cell
 
+    case .inAppPurchaseTableViewCell:
+      let cell = preCastCell as! InAppPurchaseTableViewCell
+      cell.selectionStyle = UITableViewCell.SelectionStyle.none
+      cell.delegate = self
+      return cell
+
     case .termsOfUseTableViewCell:
       let cell = preCastCell as! TermsOfUseTableViewCell
       cell.selectionStyle = UITableViewCell.SelectionStyle.none
@@ -243,7 +253,7 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
     let footerView = UIView()
     footerView.backgroundColor = .clear
 
-    if section == 0 {
+    if section == 0 || section == 1 {
       return footerView
     }
     return nil
@@ -251,9 +261,9 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
 
   func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
 
-    if section == 0 {
+    if section == 0 || section == 1 {
       return 25
-    } else if section == 1 {
+    } else if section == 2 {
       return UITableView.automaticDimension
     }
     return 0
@@ -437,5 +447,17 @@ extension SettingsViewController: UpdatesTableViewCellDelegate {
     let storyBoard = UIStoryboard(name: "Settings", bundle: nil)
     let updatesDisplayViewController = storyBoard.instantiateViewController(withIdentifier: "UpdatesDisplay") as! UpdatesDisplayViewController
     return updatesDisplayViewController
+  }
+}
+
+// MARK: - InAppPurchaseTableViewCellDelegate
+
+extension SettingsViewController: InAppPurchaseTableViewCellDelegate {
+
+  func inAppPurchaseTransitionButtonAction() {
+
+    let storyBoard = UIStoryboard(name: "Settings", bundle: nil)
+    guard let inAppPurchaseViewController = storyBoard.instantiateViewController(withIdentifier: "InAppPurchase") as? InAppPurchaseViewController else { return }
+    self.navigationController?.pushViewController(inAppPurchaseViewController, animated: true)
   }
 }
