@@ -20,7 +20,7 @@
 
 | |
 |-|
-| <img src="https://github.com/user-attachments/assets/bfdf0314-f140-40da-9614-2352f6c78d36"  width="300px"> |
+| <img src="https://github.com/user-attachments/assets/324c9ff2-9983-436a-9e83-8033be5f6556"  width="300px"> |
 
 
 ## ■ アプリを作ったキッカケ
